@@ -9,7 +9,7 @@ const LiquidInk = dynamic(() => import('./LiquidInk'), { ssr: false });
 
 export type HeroText = {
   status: string; first: string; last: string; role: string; stack: string; intro: string;
-  ctaWork: string; ctaContact: string; hint: string; photoAlt: string;
+  ctaWork: string; ctaContact: string; photoAlt: string;
 };
 
 const Arrow = () => (
@@ -40,7 +40,7 @@ export default function Hero({ t }: { t: HeroText }) {
   return (
     <section id="top" ref={section} className="hero" aria-labelledby="hero-name">
       <div className="hero-in wrap">
-        <p className="status" data-ink-text style={{ ['--i' as string]: 0 }}>
+        <p className="status" style={{ ['--i' as string]: 0 }}>
           <i aria-hidden="true" />
           {t.status}
         </p>
@@ -50,12 +50,12 @@ export default function Hero({ t }: { t: HeroText }) {
           <span className="ln"><span style={{ ['--i' as string]: 2 }}>{t.last}</span></span>
         </h1>
 
-        <div className="hero-copy" data-ink-text>
-          <p className="role" style={{ ['--i' as string]: 4 }}>
+        <div className="hero-copy">
+          <p className="role" data-ink-text style={{ ['--i' as string]: 4 }}>
             <strong>{t.role}</strong>
             <span>{t.stack}</span>
           </p>
-          <p className="intro" style={{ ['--i' as string]: 5 }}>{t.intro}</p>
+          <p className="intro" data-ink-text style={{ ['--i' as string]: 5 }}>{t.intro}</p>
           <div className="ctas" style={{ ['--i' as string]: 6 }}>
             <a className="btn btn-dark" href="#work" onClick={jump('work')}>{t.ctaWork}<Arrow /></a>
             <a className="btn btn-line" href="#contact" onClick={jump('contact')}>{t.ctaContact}</a>
@@ -73,10 +73,9 @@ export default function Hero({ t }: { t: HeroText }) {
             sizes="(max-width: 760px) 80vw, 46vw"
           />
         </div>
-        <span className="hint" aria-hidden="true"><i />{t.hint}</span>
       </div>
 
-      {/* the ink covers the whole hero: photo turns to halftone, text turns lime */}
+      {/* the ink covers the whole hero: photo turns to halftone, text turns lime; pills and buttons sit above it */}
       {ink && <LiquidInk area={section} box={box} src="/portrait-cut-sm.webp" />}
     </section>
   );

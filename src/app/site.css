@@ -46,37 +46,35 @@
 /* ---------- hero ---------- */
 .hero { position: relative; min-height: 100svh; overflow: clip; padding-top: 128px; }
 .hero-in { position: relative; }
-.status { position: relative; z-index: 3; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 550; }
+.status {
+  position: relative; z-index: 6; display: inline-flex; align-items: center; gap: 10px;
+  height: 40px; padding: 0 16px 0 14px; border-radius: 99px; background: var(--color-paper);
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 18, .16); font-size: 15px; font-weight: 550;
+}
 .status i { width: 10px; height: 10px; border-radius: 50%; background: var(--color-lime); box-shadow: 0 0 0 1.5px var(--color-moss); }
 .hero-name { position: relative; z-index: 1; margin-top: 22px; font-size: clamp(58px, 9.6vw, 164px); }
 .ln { display: block; overflow: hidden; padding: .16em 0 .08em; margin: -.16em 0 -.08em; }
 .ln > span { display: inline-block; }
-.hero-copy { position: relative; z-index: 3; max-width: 520px; margin-top: 44px; }
+.hero-copy { max-width: 520px; margin-top: 44px; }
 .role { display: grid; gap: 4px; }
 .role strong { font-size: 21px; font-weight: 750; font-stretch: 112%; letter-spacing: -.01em; }
 .role span { font-size: 15px; font-weight: 500; color: var(--color-moss-3); }
 .intro { margin: 18px 0 30px; font-size: 19px; line-height: 1.5; max-width: 42ch; }
-.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+/* buttons and the status pill sit above the ink so it flows under them and never repaints them */
+.ctas { position: relative; z-index: 6; display: flex; flex-wrap: wrap; gap: 12px; }
+.hero .btn-line { background: var(--color-paper); }
 
 .hero-media { position: absolute; z-index: 2; right: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); bottom: 0; height: min(90svh, 940px); }
 .pbox { position: relative; height: 100%; aspect-ratio: 843 / 1290; }
 .pbox img { object-fit: contain; object-position: bottom; }
 .ink { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
-.hint {
-  position: absolute; z-index: 5; left: -36px; top: 30%;
-  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 99px;
-  background: var(--color-moss); color: var(--color-paper); font-size: 13px; font-weight: 600;
-}
-.hint i { width: 7px; height: 7px; border-radius: 50%; background: var(--color-lime); }
 
 .js .hero .ln > span { animation: rise 1.15s var(--ease) both; animation-delay: calc(var(--i) * 90ms + 100ms); }
 .js .hero .status, .js .hero .role, .js .hero .intro, .js .hero .ctas { animation: fade 1s var(--ease) both; animation-delay: calc(var(--i) * 90ms + 200ms); }
 .js .hero .pbox { animation: photo 1.5s var(--ease) .2s both; }
-.js .hero .hint { animation: fade .8s var(--ease) 3s both; }
 @keyframes rise { from { transform: translateY(110%); } }
 @keyframes fade { from { opacity: 0; transform: translateY(24px); } }
 @keyframes photo { from { opacity: 0; transform: translateY(70px); } }
-@media (hover: none) { .hint { display: none; } }
 
 /* ---------- shared section sheet: each section slides over the last with rounded corners ---------- */
 .sheet { position: relative; z-index: 5; margin-top: -32px; border-radius: 32px 32px 0 0; }
