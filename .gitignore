@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.env*
+*.tar.gz
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/sources.local.json

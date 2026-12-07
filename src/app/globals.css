@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+/*
+  VOICE: a fullstack engineer who measures things; confident, precise, a little playful.
+  IDEA: a build pipeline you scroll through. Fast motion smears, rest is crisp; the hero is water.
+  COLOUR: black hero (matches the photo), ink navy, ultramarine, bone paper, one vermilion accent.
+  TYPE: Archivo variable (expanded width for display) + Newsreader italic for contrast; both carry Vietnamese.
+*/
+@theme {
+  --color-ink: #0d1440;
+  --color-ul: #1b2bd6;
+  --color-bone: #efeae0;
+  --color-ver: #ff4a2b;
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --font-serif: 'Newsreader Variable', Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+:root { color-scheme: dark; }
+* { min-width: 0; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+html { scroll-padding-top: 72px; }
+body {
+  margin: 0; background: #000; color: var(--color-bone);
+  font: 16px/1.55 var(--font-sans); overflow-x: clip; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; font-variation-settings: 'wdth' 125; line-height: 1.02; text-wrap: balance; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--color-ver); outline-offset: 3px; }
+
+.serif { font-family: var(--font-serif); font-style: italic; font-variation-settings: normal; font-weight: 400; letter-spacing: -0.01em; }
+.band { padding: clamp(56px, 7vw, 112px) max(5vw, 16px); }
+.wrap { max-width: 1240px; margin: 0 auto; }
+.label { font: 500 12.5px/1.4 var(--font-mono); letter-spacing: .02em; opacity: 0.72; margin: 0 0 18px; }
+.h2 { font-size: clamp(38px, 6.2vw, 88px); font-weight: 900; letter-spacing: -0.03em; }
+.h2 .l { display: block; }
+.l { position: relative; width: fit-content; }
+.wb { position: absolute; inset: -0.04em -0.06em; background: var(--color-ver); transform: scaleX(0); pointer-events: none; }
+[data-mb] { will-change: transform; }
+
+/* section colours: used as-is without motion, replaced by the page colour flow with motion */
+section[data-bg] { background: var(--sb); color: var(--sf); }
+.flow section[data-bg] { background: transparent; color: inherit; }
+
+/* hide intro pieces until the hero animation takes over (failsafe adds .ready) */
+.m:not(.ready) [data-intro] { opacity: 0; }
+.m:not(.ready) .ch { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "inv",
+    "from": "2026-10",
+    "to": null,
+    "kind": "personal",
+    "featured": true,
+    "visual": "inv",
+    "stack": ["Next.js", "NestJS", "Drizzle", "FastAPI", "pgvector", "BullMQ"],
+    "repo": "https://github.com/conghau113/invoice-intelligence-platform"
+  },
+  {
+    "id": "datax",
+    "from": "2026-01",
+    "to": "2026-06",
+    "kind": "client",
+    "visual": "datax",
+    "stack": ["Next.js", "React 19", "TanStack Query", "Keycloak", "AWS S3"]
+  },
+  {
+    "id": "myvsp",
+    "from": "2025-07",
+    "to": "2026-03",
+    "kind": "client",
+    "visual": "myvsp",
+    "stack": ["React 19", "NestJS", "PostgreSQL", "TypeORM", "Redis"]
+  },
+  {
+    "id": "evn",
+    "from": "2023-12",
+    "to": "2025-12",
+    "kind": "client",
+    "visual": "evn",
+    "stack": ["React", "NestJS", "PostgreSQL", "Vietmap", "D3", "FCM"]
+  },
+  {
+    "id": "intl",
+    "from": "2022",
+    "to": "2026",
+    "kind": "internal",
+    "visual": "intl",
+    "stack": ["React", "TypeScript", "Ant Design"]
+  }
+]

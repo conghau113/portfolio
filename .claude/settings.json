@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(pnpm dev)",
+      "Bash(pnpm build)",
+      "Bash(pnpm check)",
+      "Bash(pnpm check:content)",
+      "Bash(pnpm typecheck)",
+      "Bash(pnpm install)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "PowerShell(pnpm build)",
+      "PowerShell(pnpm check)",
+      "PowerShell(pnpm check:content)",
+      "PowerShell(pnpm typecheck)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(pnpm add *)",
+      "Bash(pnpm remove *)",
+      "PowerShell(git push *)",
+      "PowerShell(pnpm add *)"
+    ],
+    "deny": [
+      "Read(./.env*)",
+      "Edit(/.env*)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/check-content.mjs\" --hook"
+          }
+        ]
+      }
+    ]
+  }
+}
