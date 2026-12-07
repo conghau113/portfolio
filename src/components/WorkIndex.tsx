@@ -121,8 +121,8 @@ export default function WorkIndex({ t, items }: { t: WorkText; items: WorkItem[]
               <motion.div
                 key={shown.id}
                 className="peek-card"
-                initial={{ opacity: 0, scale: 0.6, clipPath: 'inset(50% 50% 50% 50% round 18px)' }}
-                animate={{ opacity: 1, scale: 1, clipPath: 'inset(0% 0% 0% 0% round 18px)' }}
+                initial={{ opacity: 0, scale: 0.6, clipPath: 'inset(50% 50% 50% 50% round 22px)' }}
+                animate={{ opacity: 1, scale: 1, clipPath: 'inset(0% 0% 0% 0% round 22px)' }}
                 exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.25 } }}
                 transition={{ duration: 0.55, ease: EASE }}
                 dangerouslySetInnerHTML={{ __html: shown.art }}
