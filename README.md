@@ -2,10 +2,10 @@
 
 Personal portfolio built with Next.js (App Router), in English and Vietnamese.
 
-- **Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, next-intl, GSAP + ScrollTrigger, Lenis, React Three Fiber
+- **Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, next-intl, Motion for React, Lenis, three.js
 - **Routes:** `/en` and `/vi` (the proxy sends `/` to the visitor's language), with `hreflang`, sitemap and robots
-- **Hero:** a WebGL water surface (2D wave equation in ping-pong render targets) over the portrait; the pointer makes ripples
-- **Motion:** one GSAP ticker drives Lenis, scroll velocity, a directional motion blur and the page colour flow
+- **Hero:** a cut-out portrait with WebGL ink that trails the cursor (ping-pong trail texture, noisy liquid edge) and shows a lime halftone of the photo inside; the photo itself is never distorted
+- **Motion:** Motion for React with one easing, Lenis on Motion's frame loop, sections that slide over each other as rounded sheets
 
 ## Run locally
 

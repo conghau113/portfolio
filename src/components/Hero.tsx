@@ -1,98 +1,87 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
-import { useGSAP } from '@gsap/react';
-import { gsap, NO_REDUCE } from '@/lib/anim';
-import { randomGlyph } from '@/lib/interactions';
-import { zone } from '@/lib/zone';
-import type { LensField } from './ExtractionLens';
+import { motion, useScroll, useTransform } from 'motion/react';
+import { useLenis } from './SmoothScroll';
 
-const ExtractionLens = dynamic(() => import('./ExtractionLens'), { ssr: false });
+const LiquidInk = dynamic(() => import('./LiquidInk'), { ssr: false });
 
 export type HeroText = {
-  eyebrow: string; first: string; last: string; tagline: string; pitch: string; status: string;
-  ctaWork: string; ctaContact: string; hint: string; photoAlt: string; scanIdle: string;
-  fields: LensField[]; facts: { k: string; v: string }[];
+  status: string; first: string; last: string; role: string; stack: string; intro: string;
+  ctaWork: string; ctaContact: string; hint: string; photoAlt: string;
 };
 
-const chars = (s: string) => Array.from(s).map((c, i) => (c === ' ' ? ' ' : <span key={i} className="ch">{c}</span>));
+const Arrow = () => (
+  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 4.5V13H4.5" stroke="currentColor" strokeWidth="1.8" /></svg>
+);
 
 export default function Hero({ t }: { t: HeroText }) {
-  const host = useRef<HTMLElement>(null);
-  const wrap = useRef<HTMLDivElement>(null);
+  const section = useRef<HTMLElement>(null);
   const box = useRef<HTMLDivElement>(null);
-  const [lens, setLens] = useState(false);
-  const [live, setLive] = useState(false);
-  const onReady = useCallback(() => setLive(true), []);
+  const [ink, setInk] = useState(false);
+  const lenis = useLenis();
 
-  // start WebGL once the page is idle: the photo stays the fast first paint (LCP)
+  // the WebGL ink is extra: load it once the page is idle, so it never competes with the first paint
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
-    if (w.requestIdleCallback) w.requestIdleCallback(() => setLens(true), { timeout: 1200 });
-    else { const id = setTimeout(() => setLens(true), 600); return () => clearTimeout(id); }
+    const go = () => setInk(true);
+    const ric = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 600));
+    const id = ric(go, { timeout: 1800 });
+    return () => (window.cancelIdleCallback ?? clearTimeout)(id as number);
   }, []);
 
-  useGSAP(() => {
-    const mm = gsap.matchMedia();
-    mm.add(NO_REDUCE, () => {
-      const root = document.documentElement;
-      clearTimeout((window as Window & { __pf?: number }).__pf);
-      const tl = gsap.timeline({ onStart: () => root.classList.add('ready') });
+  // parallax: the name drifts up and the photo sinks a little as the hero scrolls away
+  const { scrollY } = useScroll();
+  const nameY = useTransform(scrollY, (v) => Math.min(v, 1200) * -0.16);
+  const mediaY = useTransform(scrollY, (v) => Math.min(v, 1200) * 0.1);
 
-      // name "decodes": each letter flickers through random glyphs, then settles
-      const letters = gsap.utils.toArray<HTMLElement>('.ch');
-      letters.forEach((c) => { c.dataset.final = c.textContent ?? ''; c.style.width = `${c.getBoundingClientRect().width}px`; c.style.opacity = '0'; });
-      letters.forEach((c, i) => {
-        const at = 0.15 + i * 0.045;
-        const fin = c.dataset.final!;
-        tl.call(() => { c.style.opacity = '1'; c.textContent = randomGlyph(fin); }, [], at);
-        for (let k = 1; k < 5; k++) tl.call(() => { c.textContent = randomGlyph(fin); }, [], at + k * 0.055);
-        tl.call(() => { c.textContent = fin; c.style.width = ''; }, [], at + 0.3);
-      });
-      tl.fromTo('[data-intro]', { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.07 }, 0.35)
-        .fromTo('.pbox', { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 1.4, ease: 'power2.out', transformOrigin: '50% 100%' }, 0);
-
-      const st = { trigger: host.current, start: 'top top', end: 'bottom top', scrub: true };
-      gsap.to('.hero-copy', { yPercent: -12, opacity: 0.1, ease: 'none', scrollTrigger: st });
-      gsap.to('.hero-media', { yPercent: 8, scale: 0.94, transformOrigin: '70% 100%', ease: 'none', scrollTrigger: { ...st } });
-      return () => letters.forEach((c) => { c.textContent = c.dataset.final ?? c.textContent; c.style.width = ''; c.style.opacity = ''; });
-    });
-    mm.add('(prefers-reduced-motion: reduce)', () => { document.documentElement.classList.add('ready'); });
-  }, { scope: host });
+  const jump = (id: string) => (e: React.MouseEvent) => {
+    const el = document.getElementById(id);
+    if (!el || !lenis) return;
+    e.preventDefault();
+    lenis.scrollTo(el, { offset: -72, duration: 1.4 });
+  };
 
   return (
-    <header ref={host} id="top" className="hero" {...zone('#000000', '#efeae0')}>
-      <div ref={wrap} className={`hero-media${live ? ' live' : ''}`}>
+    <section id="top" ref={section} className="hero" aria-labelledby="hero-name">
+      <div className="hero-in wrap">
+        <p className="status" style={{ ['--i' as string]: 0 }}>
+          <i aria-hidden="true" />
+          {t.status}
+        </p>
+
+        <motion.h1 id="hero-name" className="hero-name display" style={{ y: nameY }}>
+          <span className="ln"><span style={{ ['--i' as string]: 1 }}>{t.first}</span></span>
+          <span className="ln"><span style={{ ['--i' as string]: 2 }}>{t.last}</span></span>
+        </motion.h1>
+
+        <div className="hero-copy">
+          <p className="role" style={{ ['--i' as string]: 4 }}>
+            <strong>{t.role}</strong>
+            <span>{t.stack}</span>
+          </p>
+          <p className="intro" style={{ ['--i' as string]: 5 }}>{t.intro}</p>
+          <div className="ctas" style={{ ['--i' as string]: 6 }}>
+            <a className="btn btn-dark" href="#work" onClick={jump('work')}>{t.ctaWork}<Arrow /></a>
+            <a className="btn btn-line" href="#contact" onClick={jump('contact')}>{t.ctaContact}</a>
+          </div>
+        </div>
+      </div>
+
+      <motion.div className="hero-media" style={{ y: mediaY }}>
         <div ref={box} className="pbox">
-          <Image src="/portrait.jpg" alt={t.photoAlt} fill priority sizes="(max-width: 760px) 80vw, 46vw" />
+          <Image
+            src="/portrait-cut.webp"
+            alt={t.photoAlt}
+            fill
+            priority
+            sizes="(max-width: 760px) 80vw, 46vw"
+          />
         </div>
-        {lens && <ExtractionLens boxRef={box} wrapRef={wrap} hostRef={host} src="/portrait.jpg" fields={t.fields} idleLabel={t.scanIdle} onReady={onReady} />}
-      </div>
-
-      <div className="hero-copy">
-        <p className="status" data-intro><i aria-hidden="true" />{t.status}<span className="sep" aria-hidden="true">/</span><span className="eb">{t.eyebrow}</span></p>
-        <h1 className="name" aria-label={`${t.first} ${t.last}`}>
-          <span className="ln" aria-hidden="true">{chars(t.first)}</span>
-          <span className="ln" aria-hidden="true">{chars(t.last)}</span>
-        </h1>
-        <p className="tagline serif" data-intro>{t.tagline}</p>
-        <p className="pitch" data-intro>{t.pitch}</p>
-        <div className="ctas" data-intro>
-          <a className="btn primary" href="#work" data-magnetic="0.25" data-scramble><span data-scramble-target>{t.ctaWork}</span><span aria-hidden="true">↘</span></a>
-          <a className="btn ghost" href="#contact" data-magnetic="0.25" data-scramble><span data-scramble-target>{t.ctaContact}</span></a>
-        </div>
-        <dl className="facts" data-intro>
-          {t.facts.map((f) => <div key={f.k}><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
-        </dl>
-      </div>
-
-      <p className="hint" data-intro>
-        <svg width="16" height="22" viewBox="0 0 16 22" aria-hidden="true"><rect x="1" y="1" width="14" height="20" rx="7" fill="none" stroke="currentColor" /><line x1="8" y1="5" x2="8" y2="9" stroke="currentColor" /></svg>
-        {t.hint}
-      </p>
-    </header>
+        {ink && <LiquidInk box={box} src="/portrait-cut-sm.webp" />}
+        <span className="hint" aria-hidden="true"><i />{t.hint}</span>
+      </motion.div>
+    </section>
   );
 }

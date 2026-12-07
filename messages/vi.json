@@ -1,396 +1,220 @@
 {
-  "common": {
-    "now": "nay"
-  },
   "meta": {
     "title": "Nguyễn Công Hậu — Fullstack Developer",
-    "description": "Fullstack developer tại TP. Hồ Chí Minh. Bốn năm xây dựng ứng dụng doanh nghiệp với React/Next.js, NestJS và PostgreSQL, hiện đang làm một nền tảng AI đọc hóa đơn."
+    "description": "Fullstack developer tại TP. Hồ Chí Minh. React, Next.js và NestJS, bốn năm làm nền tảng doanh nghiệp, Frontend Lead ở ba dự án."
+  },
+  "common": {
+    "now": "nay",
+    "skip": "Bỏ qua, đến nội dung"
   },
   "nav": {
-    "proof": "Số liệu",
     "work": "Dự án",
-    "skills": "Kỹ năng",
+    "about": "Giới thiệu",
+    "experience": "Kinh nghiệm",
     "contact": "Liên hệ",
-    "switchLabel": "English",
+    "cta": "Liên hệ",
+    "menu": "Menu",
+    "close": "Đóng",
+    "home": "Nguyễn Công Hậu, về đầu trang",
+    "switchLabel": "EN",
     "switchAria": "View in English"
   },
   "hero": {
-    "eyebrow": "Fullstack developer · TP. Hồ Chí Minh",
+    "status": "Sẵn sàng nhận việc · TP. Hồ Chí Minh",
     "first": "Nguyễn",
     "last": "Công Hậu",
-    "pitch": "Mình xây dựng ứng dụng web doanh nghiệp ở cả hai phía: giao diện React/Next.js, API NestJS và dữ liệu PostgreSQL. Mình đã làm Frontend Lead cho ba dự án, từ khâu lên kế hoạch đến UAT.",
-    "status": "Đang tìm cơ hội mới",
+    "role": "Fullstack Developer",
+    "stack": "React · Next.js · NestJS · PostgreSQL",
+    "intro": "Mình xây những màn hình mà đội ngũ doanh nghiệp dùng mỗi ngày, cùng phần API phía sau. Bốn năm tại FPT IS, làm Frontend Lead ở ba dự án trong số đó.",
     "ctaWork": "Xem dự án",
     "ctaContact": "Liên hệ",
-    "hint": "Di chuột trên ảnh chân dung để xem ảnh được đọc thành dữ liệu.",
-    "photoAlt": "Ảnh chân dung Nguyễn Công Hậu",
-    "tagline": "fullstack · AI-native",
-    "scanIdle": "đang quét…",
-    "fields": [
-      {
-        "k": "vai trò",
-        "v": "fullstack developer"
-      },
-      {
-        "k": "stack",
-        "v": "Next.js · NestJS · PostgreSQL"
-      },
-      {
-        "k": "thế mạnh",
-        "v": "pipeline AI · RAG"
-      },
-      {
-        "k": "ở",
-        "v": "TP. Hồ Chí Minh"
-      },
-      {
-        "k": "trạng thái",
-        "v": "đang tìm cơ hội mới"
-      }
-    ],
-    "facts": [
-      {
-        "k": "Kinh nghiệm",
-        "v": "4+ năm tại FPT IS"
-      },
-      {
-        "k": "Frontend Lead",
-        "v": "3 dự án"
-      },
-      {
-        "k": "Quy trình AI",
-        "v": "Claude Code · Cursor"
-      }
-    ]
-  },
-  "marquee": [
-    "NestJS",
-    "Next.js",
-    "React",
-    "TypeScript",
-    "PostgreSQL",
-    "Redis / BullMQ",
-    "Drizzle",
-    "Zod",
-    "FastAPI",
-    "pgvector",
-    "Keycloak",
-    "Claude Code"
-  ],
-  "about": {
-    "label": "Giới thiệu",
-    "text": "Bốn năm tại FPT Information System đưa mình qua các nền tảng doanh nghiệp cho bất động sản, dầu khí và vận hành hiện trường của ngành điện. Mình làm Frontend Lead ở ba dự án và viết API NestJS/PostgreSQL ở hai dự án trong số đó. Song song, mình tự xây Invoice Intelligence Platform để đào sâu system design và AI: cô lập tenant, job chạy nền, trích xuất bằng LLM có đo lường và hỏi đáp kèm trích dẫn. Mình coi trọng ranh giới rõ ràng, chất lượng đo được và những quyết định giải thích được.",
-    "stats": [
-      {
-        "n": 4,
-        "suffix": "+",
-        "label": "năm tại FPT Information System"
-      },
-      {
-        "n": 3,
-        "label": "dự án làm Frontend Lead"
-      },
-      {
-        "n": 2000,
-        "suffix": "+",
-        "label": "test tự động trong SaaS của mình"
-      },
-      {
-        "n": 200,
-        "prefix": "~",
-        "label": "người mỗi buổi đào tạo, hơn 5 buổi"
-      }
-    ]
-  },
-  "proof": {
-    "title": [
-      "Đo bằng số,",
-      "không bằng lời."
-    ],
-    "note": "Bảy số đầu lấy từ các báo cáo test, đánh giá và load test của Invoice Intelligence Platform, đều có trong repository công khai. Hai số cuối đến từ dự án khách hàng tại FPT.",
-    "items": [
-      {
-        "n": "2,000+",
-        "c": "Test tự động",
-        "p": "Gồm cả test cô lập dữ liệu giữa các tenant trên PostgreSQL thật trong CI.",
-        "src": "Invoice platform · bộ test CI"
-      },
-      {
-        "n": "93/100",
-        "c": "Trích xuất hóa đơn",
-        "p": "Hóa đơn synthetic đúng cả 8 trường quan trọng, tính trên kết quả của model trước khi người duyệt.",
-        "src": "Invoice platform · đánh giá trích xuất, 11/2026"
-      },
-      {
-        "n": "0/24",
-        "c": "Prompt injection",
-        "p": "Câu injection giấu trong hóa đơn test; không câu nào làm đổi giá trị trích xuất.",
-        "src": "Invoice platform · đánh giá trích xuất"
-      },
-      {
-        "n": "$0.0045",
-        "c": "Chi phí mỗi tài liệu",
-        "p": "Theo giá niêm yết trên bộ 100 hóa đơn đánh giá. Thực trả: $0 nhờ free tier.",
-        "src": "Invoice platform · đánh giá trích xuất"
-      },
-      {
-        "n": "0.87",
-        "c": "RAG hit@5",
-        "p": "Trên 45 lượt tra cứu (bộ 30 câu hỏi chuẩn, chạy 3 lần). Citation precision: 0.90.",
-        "src": "Invoice platform · đánh giá RAG"
-      },
-      {
-        "n": "≈20",
-        "s": "ms",
-        "c": "Độ trễ p95",
-        "p": "Request đọc với 20 người dùng đồng thời, k6 trên môi trường local.",
-        "src": "Invoice platform · load test k6"
-      },
-      {
-        "n": "20",
-        "c": "Quyết định kiến trúc",
-        "p": "Ghi lại thành ADR trước và trong khi xây dựng.",
-        "src": "Invoice platform · nhật ký ADR"
-      },
-      {
-        "n": "100+",
-        "c": "Component dùng chung",
-        "p": "Một thư viện UI dùng chung cho cả 4 portal DATAX.",
-        "src": "DATAX · thư viện UI dùng chung"
-      },
-      {
-        "n": "5+",
-        "s": "× ~200",
-        "c": "Buổi đào tạo",
-        "p": "Ở mỗi đợt UAT và go-live của EVN, khoảng 200 người dùng cuối mỗi buổi.",
-        "src": "EVN HCMC · UAT và go-live"
-      }
-    ],
-    "srcLabel": "Nguồn"
-  },
-  "arch": {
-    "label": "Invoice Intelligence Platform",
-    "title": [
-      "Hành trình của",
-      "một hóa đơn."
-    ],
-    "aria": "Kiến trúc: trình duyệt, Next.js BFF, NestJS API cùng Keycloak, Redis và BullMQ, một worker, dịch vụ AI FastAPI gọi LLM, và PostgreSQL với pgvector và Row-Level Security. WebSocket nối trình duyệt với API.",
-    "live": "WebSocket · SSE",
-    "steps": [
-      {
-        "h": "Tải lên",
-        "p": "File XML, PDF hoặc ảnh đi qua Next.js BFF tới NestJS. Keycloak xác thực người dùng, API giới hạn mỗi request trong đúng một tenant."
-      },
-      {
-        "h": "Xếp hàng",
-        "p": "API lưu file và đẩy job lên Redis/BullMQ, có idempotency, retry và giới hạn tần suất."
-      },
-      {
-        "h": "Trích xuất",
-        "p": "Worker gọi dịch vụ FastAPI. Kết quả của LLM phải khớp đúng schema sinh từ Zod mà form cũng dùng."
-      },
-      {
-        "h": "Lưu trữ",
-        "p": "Dữ liệu đã kiểm tra được lưu vào PostgreSQL dưới Row-Level Security, embedding nằm ngay cạnh trong pgvector."
-      },
-      {
-        "h": "Hỏi đáp",
-        "p": "Câu hỏi dùng hybrid retrieval và trả lời kèm trích dẫn. Tiến độ cập nhật trực tiếp qua WebSocket."
-      }
-    ]
-  },
-  "ai": {
-    "rowA": "lên kế hoạch · viết code · test · review ·",
-    "rowB": "AI-NATIVE, CON NGƯỜI KIỂM CHỨNG —",
-    "title": "Cách mình làm việc với AI",
-    "items": [
-      "Lên kế hoạch: mỗi task có phạm vi và tiêu chí “xong khi” kiểm được; agent đề xuất, mình duyệt",
-      "Viết code: bộ quy tắc dự án cho mọi task, hook chặn các lệnh rủi ro",
-      "Kiểm chứng: test trên database và trình duyệt thật, 3 subagent review, bảo mật và giao diện",
-      "Review: 6 skill tự viết cho các bước lặp lại, bước kiểm tra mức hiểu trước mỗi lần merge"
-    ]
+    "hint": "Rê chuột lên ảnh",
+    "photoAlt": "Nguyễn Công Hậu khoanh tay, mặc áo polo đen"
   },
   "work": {
     "label": "Dự án tiêu biểu",
-    "title": [
-      "Những gì",
-      "mình đã làm."
-    ],
-    "note": "Một SaaS cá nhân và bốn năm làm nền tảng doanh nghiệp tại FPT Information System.",
-    "repo": "Xem repository",
-    "fields": {
-      "period": "Thời gian",
+    "title": "Năm dự án, bốn năm.",
+    "summary": "Ba nền tảng doanh nghiệp mình làm Frontend Lead, nhiều công cụ nội bộ, và một sản phẩm mình đang tự xây.",
+    "cols": {
+      "project": "Dự án",
+      "field": "Lĩnh vực",
       "role": "Vai trò",
-      "stack": "Stack",
-      "outcome": "Mình đã làm"
+      "year": "Năm"
     },
+    "open": "Chi tiết",
+    "close": "Thu gọn",
+    "did": "Mình đã làm",
+    "stack": "Công nghệ",
+    "repo": "Xem mã nguồn",
     "live": "Xem trang",
-    "of": "/"
+    "badge": "Đang xây"
   },
-  "skills": {
-    "label": "Bộ công cụ",
-    "title": [
-      "Mình làm việc",
-      "với gì."
+  "projects": {
+    "inv": {
+      "title": "Invoice Intelligence Platform",
+      "field": "AI · SaaS",
+      "role": "Dự án cá nhân",
+      "lede": "SaaS multi-tenant đọc hóa đơn, để người dùng duyệt dữ liệu, rồi trả lời câu hỏi kèm nguồn gốc. Mình tự làm, cùng một AI agent dưới quy trình review chặt.",
+      "bullets": [
+        "Cô lập tenant bằng PostgreSQL Row-Level Security, có test chéo tenant trong CI.",
+        "Dùng chung một schema Zod cho form, API và output của LLM.",
+        "Đo chất lượng trích xuất và hỏi đáp trên bộ test cố định; báo cáo nằm trong repo."
+      ]
+    },
+    "datax": {
+      "title": "DATAX",
+      "field": "ERP bất động sản",
+      "role": "Frontend Lead",
+      "lede": "Bốn portal và một trang công khai cho doanh nghiệp bất động sản, dùng chung một thư viện UI và một lần đăng nhập Keycloak.",
+      "bullets": [
+        "Dẫn dắt team ba người: chia việc, review code, đặt chuẩn code.",
+        "Xây thư viện hơn 100 component mà portal nào cũng dùng.",
+        "Thiết kế phân quyền theo vai trò và theo dữ liệu trên nhiều portal, nhiều tenant."
+      ]
+    },
+    "myvsp": {
+      "title": "MyVSP",
+      "field": "ERP dầu khí",
+      "role": "Fullstack · FE Lead",
+      "lede": "ERP nội bộ cho Vietsovpetro, liên doanh dầu khí: nhân sự, tự động hóa quy trình và vận hành.",
+      "bullets": [
+        "Dẫn dắt team frontend ba người và viết API NestJS/PostgreSQL.",
+        "Xây công cụ kéo thả biến JSON schema thành form và workflow.",
+        "Bổ sung Storybook, đa ngôn ngữ, nhập/xuất Excel và chấm công bằng mã QR."
+      ]
+    },
+    "evn": {
+      "title": "EVN HCMC",
+      "field": "Vận hành hiện trường",
+      "role": "Fullstack · FE Lead",
+      "lede": "Hệ thống web và mobile cho Tổng công ty Điện lực TP.HCM quản lý công trường, phiếu công tác, nhân sự và kho.",
+      "bullets": [
+        "Dẫn dắt team web ba người, từ dựng codebase đến lên roadmap.",
+        "Giữ bản đồ Vietmap theo dõi trực tiếp luôn mượt bằng cách gom marker theo mức zoom.",
+        "Đào tạo hơn 5 buổi UAT và go-live, mỗi buổi khoảng 200 người dùng."
+      ]
+    },
+    "intl": {
+      "title": "Portal nội bộ",
+      "field": "HR · CRM · Bán hàng",
+      "role": "Frontend Developer",
+      "lede": "Các portal nhân sự, CRM, bán hàng và kho cho các team nội bộ tại FPT IS.",
+      "bullets": [
+        "Xây hơn 6 portal nội bộ bằng React.",
+        "Kèm cặp thực tập sinh và developer mới."
+      ]
+    }
+  },
+  "featured": {
+    "label": "Dự án nổi bật",
+    "title": "Invoice Intelligence Platform",
+    "lead": "Hóa đơn đến dưới dạng XML, PDF hay ảnh chụp điện thoại. Nền tảng biến chúng thành dữ liệu đáng tin, và trả lời câu hỏi kèm đúng hóa đơn gốc.",
+    "steps": [
+      {
+        "h": "Tải lên",
+        "p": "XML, PDF hoặc ảnh, gắn với đúng một tenant."
+      },
+      {
+        "h": "Trích xuất",
+        "p": "LLM điền vào schema chặt, rule kiểm tra lại."
+      },
+      {
+        "h": "Duyệt",
+        "p": "Người dùng xác nhận hoặc sửa từng trường."
+      },
+      {
+        "h": "Hỏi đáp",
+        "p": "Câu trả lời đi kèm các hóa đơn đã dùng."
+      }
     ],
+    "stats": [
+      {
+        "v": "93/100",
+        "l": "hóa đơn đúng hoàn toàn",
+        "n": "Bộ test synthetic, đủ 8 trường chính, kết quả của model trước khi người duyệt."
+      },
+      {
+        "v": "0/24",
+        "l": "prompt injection lọt qua",
+        "n": "Giấu trong hóa đơn test; không câu nào làm đổi giá trị trích xuất."
+      },
+      {
+        "v": "2,000+",
+        "l": "test tự động",
+        "n": "Gồm cả test chéo tenant trên PostgreSQL thật."
+      }
+    ],
+    "stack": "Next.js · NestJS · FastAPI · PostgreSQL + pgvector · Redis/BullMQ · Keycloak",
+    "repo": "Xem mã nguồn",
+    "status": "Đang chạy local. Chưa có bản demo công khai."
+  },
+  "about": {
+    "label": "Giới thiệu",
+    "statement": "Mình thích phần không hào nhoáng của phần mềm: những form thật dài, những quyền truy cập ai cũng quên, những bảng phải chạy nhanh với dữ liệu thật.",
+    "points": [
+      {
+        "h": "Frontend Lead",
+        "p": "Ở ba dự án khách hàng, mình lên kế hoạch, review code và đưa tính năng qua UAT đến go-live."
+      },
+      {
+        "h": "Cả hai phía API",
+        "p": "Mình tự viết NestJS và PostgreSQL phía sau màn hình của mình, cùng đăng nhập Keycloak và hàng đợi Redis."
+      },
+      {
+        "h": "Dùng AI có kiểm soát",
+        "p": "Mình code cùng Claude Code. Task nào cũng có quy tắc, có test, và mình phải giải thích được mà không cần agent."
+      }
+    ],
+    "stackLabel": "Công cụ",
     "tiers": [
       {
         "k": "Đã dùng cho khách hàng",
         "v": "React, Next.js, TypeScript, NestJS, PostgreSQL, Keycloak, Redis"
       },
       {
-        "k": "Đã xây trong dự án cá nhân",
+        "k": "Tự xây trong dự án riêng",
         "v": "BullMQ, FastAPI, pgvector, RAG, đánh giá LLM"
       },
       {
-        "k": "Mới tìm hiểu, chưa triển khai",
+        "k": "Đã tìm hiểu, chưa triển khai",
         "v": "Micro-frontend"
       }
-    ],
-    "items": [
-      [
-        "Phát triển AI-native",
-        "Claude Code (rules, hooks, subagents, skills), Cursor; test và cổng đánh giá LLM trong CI"
-      ],
-      [
-        "Backend",
-        "Node.js/NestJS, REST, contract Zod, Redis, BullMQ, Socket.IO, SSE, FCM, Python/FastAPI"
-      ],
-      [
-        "Cơ sở dữ liệu",
-        "PostgreSQL (index, transaction, RLS, pgvector), Drizzle, Prisma, TypeORM, MongoDB"
-      ],
-      [
-        "Frontend",
-        "React 18/19, Next.js App Router, Vite, Tailwind, TanStack Query, Zustand, RHF + Zod, GSAP"
-      ],
-      [
-        "AI & LLM",
-        "Structured output, trích xuất bằng vision, RAG hybrid search, embedding, đánh giá LLM"
-      ],
-      [
-        "Kiến trúc",
-        "SaaS multi-tenant, BFF, API contract-first, job idempotent, backoff, circuit breaker, ADR"
-      ],
-      [
-        "Bảo mật",
-        "Keycloak SSO, OAuth2/OIDC, JWT, RBAC, Gitleaks, SonarCloud, CodeQL, test prompt injection"
-      ],
-      [
-        "Kiểm thử",
-        "Vitest, Jest, Supertest, RTL, Playwright, Testcontainers, load test k6"
-      ],
-      [
-        "Hiệu năng & SEO",
-        "Code splitting, memoization, phân tích bundle, Core Web Vitals, Next.js metadata"
-      ],
-      [
-        "DevOps",
-        "Docker, GitHub Actions, GitLab CI/CD, Jenkins, monorepo pnpm + Turborepo, Linux"
-      ],
-      [
-        "Ngôn ngữ",
-        "TypeScript, JavaScript, Python, SQL, HTML, CSS/SCSS"
-      ],
-      [
-        "Cách làm việc",
-        "Agile/Scrum, review code, kèm cặp junior, merge request kèm bằng chứng test"
-      ]
     ]
   },
-  "path": {
-    "label": "FPT Information System · 06/2022 – 10/2026",
-    "title": [
-      "Chặng đường",
-      "đã qua."
-    ],
-    "extra": [
+  "experience": {
+    "label": "Kinh nghiệm",
+    "items": [
       {
-        "date": "2018 – 2023",
-        "title": "Đại học Tôn Đức Thắng",
-        "role": "Cử nhân CNTT, Kỹ thuật phần mềm · Aptis B1 (2023)",
-        "from": "2018",
-        "to": "2023"
+        "when": "2026 – nay",
+        "what": "Invoice Intelligence Platform",
+        "role": "Dự án cá nhân",
+        "note": "Tự thiết kế, xây dựng và đánh giá từ đầu đến cuối."
+      },
+      {
+        "when": "2022 – 2026",
+        "what": "FPT Information System",
+        "role": "Fullstack Developer · Frontend Lead",
+        "note": "DATAX, MyVSP, EVN HCMC và các portal nội bộ."
+      },
+      {
+        "when": "2018 – 2023",
+        "what": "Đại học Tôn Đức Thắng",
+        "role": "Cử nhân CNTT, Kỹ thuật phần mềm",
+        "note": "Tiếng Anh Aptis B1 (2023)."
       }
-    ],
-    "company": {
-      "label": "FPT Information System",
-      "from": "2022-06",
-      "to": "2026-10"
-    },
-    "legend": "Mỗi thanh là một dự án mình được giao; dải nền phía sau là thời gian mình làm việc tại FPT."
+    ]
   },
   "contact": {
-    "title": [
-      "Cùng làm nên",
-      "điều chắc chắn."
-    ],
-    "note": "TP. Hồ Chí Minh · Xây dựng bằng Next.js, GSAP, Lenis và three.js.",
-    "lead": "Sẵn sàng cho các vị trí fullstack và frontend. Hãy kể mình nghe về sản phẩm và team của bạn.",
-    "email": "Gửi email",
-    "copy": "Sao chép email",
-    "copied": "Đã sao chép",
+    "title": "Đang tìm fullstack developer?",
+    "lead": "Mình đang tìm vị trí fullstack hoặc frontend. Liên hệ qua email là tiện nhất.",
+    "copy": "Copy",
+    "copied": "Đã copy",
+    "copyFailed": "Không copy được",
     "time": "Giờ địa phương",
-    "location": "TP. Hồ Chí Minh · GMT+7",
-    "availability": "Tình trạng",
-    "availabilityValue": "Đang tìm cơ hội mới",
-    "elsewhere": "Kênh khác",
-    "top": "Lên đầu trang",
+    "location": "TP. Hồ Chí Minh, GMT+7",
+    "elsewhere": "Ở nơi khác",
+    "top": "Về đầu trang",
     "rights": "© 2026 Nguyễn Công Hậu",
-    "copyFailed": "Không copy được, hãy chọn địa chỉ"
-  },
-  "projects": {
-    "inv": {
-      "title": "Invoice Intelligence Platform",
-      "role": "Dự án cá nhân · tự làm cùng AI agent",
-      "tag": "AI · RAG",
-      "lede": "SaaS multi-tenant biến hóa đơn XML, PDF và ảnh thành dữ liệu đã kiểm tra để người dùng duyệt, rồi trả lời câu hỏi kèm trích dẫn. Chạy local; bản demo công khai chưa được host.",
-      "bullets": [
-        "Cô lập tenant bằng PostgreSQL Row-Level Security, chứng minh bằng test chéo tenant trên database thật.",
-        "Dùng một schema Zod chung cho form React, NestJS API và output của LLM.",
-        "Đo trích xuất trên 100 hóa đơn synthetic và hỏi đáp trên bộ 30 câu chuẩn; báo cáo có trong repo.",
-        "Diễn tập sự cố trên pipeline BullMQ, tìm và sửa tận gốc một lỗi mất job trên Redis."
-      ]
-    },
-    "datax": {
-      "title": "DATAX",
-      "role": "Frontend Lead · dẫn dắt 3 developer",
-      "lede": "ERP bất động sản multi-tenant với 4 portal và một trang landing công khai.",
-      "bullets": [
-        "Dẫn dắt phần frontend của cả 4 portal: chia task, review code và chuẩn code, theo Scrum.",
-        "Thiết kế phân quyền theo vai trò và theo dữ liệu trên nhiều portal và tenant, đăng nhập một lần qua Keycloak SSO.",
-        "Xây thư viện hơn 100 component dùng chung và dựng cổng chất lượng CI với Jenkins và SonarQube."
-      ]
-    },
-    "myvsp": {
-      "title": "MyVSP · Vietsovpetro",
-      "role": "Fullstack · Frontend Lead",
-      "lede": "ERP nội bộ cho một liên doanh dầu khí: nhân sự, tự động hóa quy trình, vận hành.",
-      "bullets": [
-        "Dẫn dắt team frontend 3 người và viết API NestJS/PostgreSQL cho các module nghiệp vụ.",
-        "Xây công cụ kéo thả sinh form và workflow từ JSON schema, thay cho việc code tay từng màn hình.",
-        "Bổ sung thư viện Storybook, đa ngôn ngữ, nhập/xuất Excel và chấm công bằng mã QR."
-      ]
-    },
-    "evn": {
-      "title": "EVN HCMC",
-      "role": "Fullstack · Frontend Lead",
-      "tag": "Real-time",
-      "lede": "Hệ thống web và mobile quản lý công trường, phiếu công việc hiện trường, nhân sự và kho.",
-      "bullets": [
-        "Dẫn dắt team web 3 người: dựng codebase, đặt quy ước code, lên roadmap cùng BA và backend.",
-        "Giữ bảng dữ liệu lớn và bản đồ Vietmap theo dõi trực tiếp luôn mượt nhờ memoization và gom marker theo mức zoom.",
-        "Xây livestream có xem lại, duyệt và bình luận trực tiếp, cùng thông báo đẩy FCM tới nhân viên hiện trường."
-      ]
-    },
-    "intl": {
-      "title": "Portal nội bộ",
-      "role": "Frontend Developer",
-      "lede": "Các portal HR, CRM, bán hàng và kho cho các team nội bộ.",
-      "bullets": [
-        "Xây dựng hơn 6 portal React nội bộ.",
-        "Hướng dẫn thực tập sinh và lập trình viên junior."
-      ]
-    }
+    "built": "Làm bằng Next.js, Motion và three.js."
   }
 }

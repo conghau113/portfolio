@@ -1,396 +1,220 @@
 {
-  "common": {
-    "now": "now"
-  },
   "meta": {
     "title": "Nguyễn Công Hậu — Fullstack Developer",
-    "description": "Fullstack developer in Ho Chi Minh City. Four years building enterprise apps with React/Next.js, NestJS and PostgreSQL, now building an AI invoice platform."
+    "description": "Fullstack developer in Ho Chi Minh City. React, Next.js and NestJS, four years on enterprise platforms, frontend lead on three of them."
+  },
+  "common": {
+    "now": "now",
+    "skip": "Skip to content"
   },
   "nav": {
-    "proof": "Proof",
     "work": "Work",
-    "skills": "Skills",
+    "about": "About",
+    "experience": "Experience",
     "contact": "Contact",
-    "switchLabel": "Tiếng Việt",
+    "cta": "Let’s talk",
+    "menu": "Menu",
+    "close": "Close",
+    "home": "Nguyễn Công Hậu, back to top",
+    "switchLabel": "VI",
     "switchAria": "Xem bằng tiếng Việt"
   },
   "hero": {
-    "eyebrow": "Fullstack developer · Ho Chi Minh City",
+    "status": "Open to work · Ho Chi Minh City",
     "first": "Nguyễn",
     "last": "Công Hậu",
-    "pitch": "I build enterprise web applications across the stack: React/Next.js interfaces, NestJS APIs and PostgreSQL data. I've been frontend lead on three projects, from planning to UAT.",
-    "status": "Open to opportunities",
-    "ctaWork": "See the work",
+    "role": "Fullstack Developer",
+    "stack": "React · Next.js · NestJS · PostgreSQL",
+    "intro": "I build the screens enterprise teams use every day, and the APIs behind them. Four years at FPT IS, frontend lead on three of those projects.",
+    "ctaWork": "See my work",
     "ctaContact": "Get in touch",
-    "hint": "Move your cursor over the portrait to read it as data.",
-    "photoAlt": "Portrait of Nguyễn Công Hậu",
-    "tagline": "fullstack · AI-native",
-    "scanIdle": "scanning…",
-    "fields": [
-      {
-        "k": "role",
-        "v": "fullstack developer"
-      },
-      {
-        "k": "stack",
-        "v": "Next.js · NestJS · PostgreSQL"
-      },
-      {
-        "k": "focus",
-        "v": "AI pipelines · RAG"
-      },
-      {
-        "k": "based",
-        "v": "Ho Chi Minh City"
-      },
-      {
-        "k": "status",
-        "v": "open to opportunities"
-      }
-    ],
-    "facts": [
-      {
-        "k": "Experience",
-        "v": "4+ years at FPT IS"
-      },
-      {
-        "k": "Frontend lead",
-        "v": "3 projects"
-      },
-      {
-        "k": "AI workflow",
-        "v": "Claude Code · Cursor"
-      }
-    ]
-  },
-  "marquee": [
-    "NestJS",
-    "Next.js",
-    "React",
-    "TypeScript",
-    "PostgreSQL",
-    "Redis / BullMQ",
-    "Drizzle",
-    "Zod",
-    "FastAPI",
-    "pgvector",
-    "Keycloak",
-    "Claude Code"
-  ],
-  "about": {
-    "label": "About",
-    "text": "Four years at FPT Information System put me on enterprise platforms for real estate, oil and gas, and a power utility's field operations. I led the frontend on three of them and built NestJS/PostgreSQL APIs on two. On my own, I'm building Invoice Intelligence Platform to go deeper on system design and AI: tenant isolation, background jobs, measured LLM extraction and Q&A with citations. I care about clear boundaries, quality I can measure and decisions I can explain.",
-    "stats": [
-      {
-        "n": 4,
-        "suffix": "+",
-        "label": "years at FPT Information System"
-      },
-      {
-        "n": 3,
-        "label": "projects as frontend lead"
-      },
-      {
-        "n": 2000,
-        "suffix": "+",
-        "label": "automated tests on my SaaS"
-      },
-      {
-        "n": 200,
-        "prefix": "~",
-        "label": "people per training session, 5+ sessions"
-      }
-    ]
-  },
-  "proof": {
-    "title": [
-      "Measured,",
-      "not claimed."
-    ],
-    "note": "The first seven come from the invoice platform's test, eval and load-test reports, all in its public repository. The last two come from client projects at FPT.",
-    "items": [
-      {
-        "n": "2,000+",
-        "c": "Automated tests",
-        "p": "Including cross-tenant isolation tests against a real PostgreSQL in CI.",
-        "src": "Invoice platform · CI test suite"
-      },
-      {
-        "n": "93/100",
-        "c": "Invoice extraction",
-        "p": "Synthetic invoices with all 8 critical fields right, straight from the model, before human review.",
-        "src": "Invoice platform · extraction eval, Nov 2026"
-      },
-      {
-        "n": "0/24",
-        "c": "Prompt injections",
-        "p": "Injection sentences hidden in test invoices; none changed an extracted value.",
-        "src": "Invoice platform · extraction eval"
-      },
-      {
-        "n": "$0.0045",
-        "c": "Cost per document",
-        "p": "At list price on the 100-invoice eval set. Actually paid: $0, on the free tier.",
-        "src": "Invoice platform · extraction eval"
-      },
-      {
-        "n": "0.87",
-        "c": "RAG hit@5",
-        "p": "Over 45 lookups (30-question golden set, 3 runs). Citation precision: 0.90.",
-        "src": "Invoice platform · RAG eval"
-      },
-      {
-        "n": "≈20",
-        "s": "ms",
-        "c": "p95 latency",
-        "p": "Read requests at 20 concurrent users, k6 on the local stack.",
-        "src": "Invoice platform · k6 load test"
-      },
-      {
-        "n": "20",
-        "c": "Architecture decisions",
-        "p": "Written as ADRs before and during the build.",
-        "src": "Invoice platform · ADR log"
-      },
-      {
-        "n": "100+",
-        "c": "Shared components",
-        "p": "A shared UI library used across all 4 DATAX portals.",
-        "src": "DATAX · shared UI library"
-      },
-      {
-        "n": "5+",
-        "s": "× ~200",
-        "c": "Training sessions",
-        "p": "At each EVN UAT and go-live, about 200 end users per session.",
-        "src": "EVN HCMC · UAT and go-live"
-      }
-    ],
-    "srcLabel": "Source"
-  },
-  "arch": {
-    "label": "Invoice Intelligence Platform",
-    "title": [
-      "How one invoice",
-      "travels."
-    ],
-    "aria": "Architecture: browser, Next.js BFF, NestJS API with Keycloak, Redis and BullMQ, a worker, a FastAPI AI service calling an LLM, and PostgreSQL with pgvector and Row-Level Security. WebSocket links the browser and the API.",
-    "live": "WebSocket · SSE",
-    "steps": [
-      {
-        "h": "Upload",
-        "p": "XML, a PDF or a photo goes through the Next.js BFF to NestJS. Keycloak signs the user in, and the API scopes every request to one tenant."
-      },
-      {
-        "h": "Queue",
-        "p": "The API stores the file and puts a job on Redis/BullMQ, with idempotency, retries and rate limits."
-      },
-      {
-        "h": "Extract",
-        "p": "A worker calls the FastAPI service. The LLM output has to match the same Zod-derived schema as the form."
-      },
-      {
-        "h": "Store",
-        "p": "Checked data lands in PostgreSQL under Row-Level Security, with embeddings beside it in pgvector."
-      },
-      {
-        "h": "Ask",
-        "p": "Questions use hybrid retrieval and answer with citations. Progress comes back live over WebSocket."
-      }
-    ]
-  },
-  "ai": {
-    "rowA": "plan · implement · test · review ·",
-    "rowB": "AI-NATIVE, HUMAN-VERIFIED —",
-    "title": "How I work with AI",
-    "items": [
-      "Plan: each task has scope and checkable “done when” items; the agent proposes, I approve",
-      "Implement: project rules for every task, a guard hook on risky commands",
-      "Verify: tests on a real database and browser, 3 subagents for review, security and UI",
-      "Review: 6 custom skills for repeated steps, a comprehension gate before each merge"
-    ]
+    "hint": "Move over the photo",
+    "photoAlt": "Nguyễn Công Hậu, arms crossed, in a black polo shirt"
   },
   "work": {
     "label": "Selected work",
-    "title": [
-      "Things",
-      "I’ve built."
-    ],
-    "note": "A personal SaaS and four years of enterprise platforms at FPT Information System.",
-    "repo": "View the repository",
-    "fields": {
-      "period": "Period",
+    "title": "Five projects, four years.",
+    "summary": "Three enterprise platforms where I led the frontend, years of internal tools, and one product I’m building on my own.",
+    "cols": {
+      "project": "Project",
+      "field": "Field",
       "role": "Role",
-      "stack": "Stack",
-      "outcome": "What I did"
+      "year": "Year"
     },
-    "live": "Live site",
-    "of": "of"
+    "open": "Details",
+    "close": "Close",
+    "did": "What I did",
+    "stack": "Stack",
+    "repo": "Read the code",
+    "live": "Visit the site",
+    "badge": "Building now"
   },
-  "skills": {
-    "label": "Toolkit",
-    "title": [
-      "What I",
-      "work with."
+  "projects": {
+    "inv": {
+      "title": "Invoice Intelligence Platform",
+      "field": "AI · SaaS",
+      "role": "Personal project",
+      "lede": "A multi-tenant SaaS that reads invoices, lets a person approve the data, then answers questions with the source attached. Built solo, with an AI agent under strict review.",
+      "bullets": [
+        "Isolated tenants with PostgreSQL Row-Level Security, tested across tenants in CI.",
+        "Shared one Zod schema between the form, the API and the LLM output.",
+        "Measured extraction and Q&A on fixed test sets; the reports are in the repo."
+      ]
+    },
+    "datax": {
+      "title": "DATAX",
+      "field": "Real-estate ERP",
+      "role": "Frontend Lead",
+      "lede": "Four portals and a public site for a real-estate business, on one shared UI library and one Keycloak login.",
+      "bullets": [
+        "Led a team of three: planning, code review and coding standards.",
+        "Built a shared library of 100+ components used by every portal.",
+        "Designed role- and data-level access across portals and tenants."
+      ]
+    },
+    "myvsp": {
+      "title": "MyVSP",
+      "field": "Oil & gas ERP",
+      "role": "Fullstack · FE Lead",
+      "lede": "Internal ERP for Vietsovpetro, an oil and gas joint venture: HR, workflow automation and operations.",
+      "bullets": [
+        "Led the three-person frontend team and wrote NestJS/PostgreSQL APIs.",
+        "Built a drag-and-drop builder that turns a JSON schema into forms and workflows.",
+        "Added Storybook, i18n, Excel import/export and QR-code attendance."
+      ]
+    },
+    "evn": {
+      "title": "EVN HCMC",
+      "field": "Field operations",
+      "role": "Fullstack · FE Lead",
+      "lede": "Web and mobile system for the city’s power company to manage construction sites, field tickets, staff and warehouses.",
+      "bullets": [
+        "Led the three-person web team, from codebase setup to the roadmap.",
+        "Kept live Vietmap tracking smooth by grouping markers by zoom level.",
+        "Ran 5+ UAT and go-live trainings, about 200 end users each."
+      ]
+    },
+    "intl": {
+      "title": "Internal portals",
+      "field": "HR · CRM · Sales",
+      "role": "Frontend Developer",
+      "lede": "HR, CRM, sales and inventory portals for internal teams at FPT IS.",
+      "bullets": [
+        "Built 6+ internal React portals.",
+        "Mentored interns and junior developers."
+      ]
+    }
+  },
+  "featured": {
+    "label": "Featured project",
+    "title": "Invoice Intelligence Platform",
+    "lead": "Invoices arrive as XML, PDFs and phone photos. The platform turns them into data a person can trust, and answers questions with the original invoice cited.",
+    "steps": [
+      {
+        "h": "Upload",
+        "p": "XML, PDF or photo, scoped to one tenant."
+      },
+      {
+        "h": "Extract",
+        "p": "An LLM fills a strict schema; rules check it."
+      },
+      {
+        "h": "Review",
+        "p": "A person approves or fixes each field."
+      },
+      {
+        "h": "Ask",
+        "p": "Answers come with the invoices they used."
+      }
     ],
+    "stats": [
+      {
+        "v": "93/100",
+        "l": "invoices fully right",
+        "n": "Synthetic test set, all 8 key fields, model output before human review."
+      },
+      {
+        "v": "0/24",
+        "l": "injections got through",
+        "n": "Hidden in test invoices; none changed an extracted value."
+      },
+      {
+        "v": "2,000+",
+        "l": "automated tests",
+        "n": "Including cross-tenant tests against a real PostgreSQL."
+      }
+    ],
+    "stack": "Next.js · NestJS · FastAPI · PostgreSQL + pgvector · Redis/BullMQ · Keycloak",
+    "repo": "Read the code",
+    "status": "Runs locally. A public demo is not hosted yet."
+  },
+  "about": {
+    "label": "About",
+    "statement": "I like the unglamorous part of software: the long form, the permission nobody thought about, the table that has to stay fast with real data.",
+    "points": [
+      {
+        "h": "Frontend lead",
+        "p": "On three client projects I planned the work, reviewed the code and took features through UAT and go-live."
+      },
+      {
+        "h": "Both sides of the API",
+        "p": "I write the NestJS and PostgreSQL behind my screens, along with Keycloak login and Redis queues."
+      },
+      {
+        "h": "AI, with guardrails",
+        "p": "I build with Claude Code. Every task has rules, tests and a review I can explain without the agent."
+      }
+    ],
+    "stackLabel": "Toolkit",
     "tiers": [
       {
         "k": "Shipped for clients",
         "v": "React, Next.js, TypeScript, NestJS, PostgreSQL, Keycloak, Redis"
       },
       {
-        "k": "Built on my own platform",
+        "k": "Built on my own",
         "v": "BullMQ, FastAPI, pgvector, RAG, LLM evaluation"
       },
       {
         "k": "Studied, not shipped",
         "v": "Micro-frontends"
       }
-    ],
-    "items": [
-      [
-        "AI-native development",
-        "Claude Code (rules, hooks, subagents, skills), Cursor; tests and LLM eval gates in CI"
-      ],
-      [
-        "Backend",
-        "Node.js/NestJS, REST, Zod contracts, Redis, BullMQ, Socket.IO, SSE, FCM, Python/FastAPI"
-      ],
-      [
-        "Database",
-        "PostgreSQL (indexing, transactions, RLS, pgvector), Drizzle, Prisma, TypeORM, MongoDB"
-      ],
-      [
-        "Frontend",
-        "React 18/19, Next.js App Router, Vite, Tailwind, TanStack Query, Zustand, RHF + Zod, GSAP"
-      ],
-      [
-        "AI & LLM",
-        "Structured output, vision extraction, hybrid-search RAG, embeddings, LLM evaluation"
-      ],
-      [
-        "Architecture",
-        "Multi-tenant SaaS, BFF, contract-first APIs, idempotent jobs, backoff, circuit breaker, ADRs"
-      ],
-      [
-        "Security",
-        "Keycloak SSO, OAuth2/OIDC, JWT, RBAC, Gitleaks, SonarCloud, CodeQL, prompt-injection tests"
-      ],
-      [
-        "Testing",
-        "Vitest, Jest, Supertest, RTL, Playwright, Testcontainers, k6 load tests"
-      ],
-      [
-        "Performance & SEO",
-        "Code splitting, memoization, bundle analysis, Core Web Vitals, Next.js metadata"
-      ],
-      [
-        "DevOps",
-        "Docker, GitHub Actions, GitLab CI/CD, Jenkins, pnpm + Turborepo monorepo, Linux"
-      ],
-      [
-        "Languages",
-        "TypeScript, JavaScript, Python, SQL, HTML, CSS/SCSS"
-      ],
-      [
-        "Ways of working",
-        "Agile/Scrum, code review, mentoring, merge requests with test evidence"
-      ]
     ]
   },
-  "path": {
-    "label": "FPT Information System · 06/2022 – 10/2026",
-    "title": [
-      "The path",
-      "so far."
-    ],
-    "extra": [
+  "experience": {
+    "label": "Experience",
+    "items": [
       {
-        "date": "2018 – 2023",
-        "title": "Ton Duc Thang University",
-        "role": "Bachelor of IT, Software Engineering · Aptis B1 (2023)",
-        "from": "2018",
-        "to": "2023"
+        "when": "2026 – now",
+        "what": "Invoice Intelligence Platform",
+        "role": "Personal project",
+        "note": "Design, build and evaluation, end to end."
+      },
+      {
+        "when": "2022 – 2026",
+        "what": "FPT Information System",
+        "role": "Fullstack Developer · Frontend Lead",
+        "note": "DATAX, MyVSP, EVN HCMC and internal portals."
+      },
+      {
+        "when": "2018 – 2023",
+        "what": "Ton Duc Thang University",
+        "role": "Bachelor of IT, Software Engineering",
+        "note": "Aptis English B1 (2023)."
       }
-    ],
-    "company": {
-      "label": "FPT Information System",
-      "from": "2022-06",
-      "to": "2026-10"
-    },
-    "legend": "Each bar is one project assignment; the band behind them is my employment at FPT."
+    ]
   },
   "contact": {
-    "title": [
-      "Let’s ship",
-      "something solid."
-    ],
-    "note": "Ho Chi Minh City · Built with Next.js, GSAP, Lenis and three.js.",
-    "lead": "Open to fullstack and frontend roles. Tell me about the product and the team.",
-    "email": "Email me",
-    "copy": "Copy email",
+    "title": "Hiring a fullstack developer?",
+    "lead": "I’m open to fullstack and frontend roles. Email works best.",
+    "copy": "Copy",
     "copied": "Copied",
+    "copyFailed": "Copy blocked",
     "time": "Local time",
-    "location": "Ho Chi Minh City · GMT+7",
-    "availability": "Availability",
-    "availabilityValue": "Open to opportunities",
+    "location": "Ho Chi Minh City, GMT+7",
     "elsewhere": "Elsewhere",
     "top": "Back to top",
     "rights": "© 2026 Nguyễn Công Hậu",
-    "copyFailed": "Copy blocked, select the address"
-  },
-  "projects": {
-    "inv": {
-      "title": "Invoice Intelligence Platform",
-      "role": "Personal project · solo with an AI agent",
-      "tag": "AI · RAG",
-      "lede": "Multi-tenant SaaS that turns invoice XML, PDFs and photos into checked data a person approves, then answers questions with citations. Runs locally; public demo not hosted yet.",
-      "bullets": [
-        "Enforced tenant isolation with PostgreSQL Row-Level Security, proven by cross-tenant tests on a real database.",
-        "Shared one Zod schema across the React form, the NestJS API and the LLM output.",
-        "Measured extraction on 100 synthetic invoices and Q&A on a 30-question golden set; reports in the repo.",
-        "Ran crash drills on the BullMQ pipeline and fixed the root cause of a Redis job-loss bug."
-      ]
-    },
-    "datax": {
-      "title": "DATAX",
-      "role": "Frontend Lead · led 3 developers",
-      "lede": "Multi-tenant real estate ERP with 4 portals and a public landing page.",
-      "bullets": [
-        "Led frontend delivery for all 4 portals: task planning, code review and coding standards, in Scrum.",
-        "Designed role- and data-level access across portals and tenants, with one login via Keycloak SSO.",
-        "Built a shared library of 100+ components and set up CI quality gates with Jenkins and SonarQube."
-      ]
-    },
-    "myvsp": {
-      "title": "MyVSP · Vietsovpetro",
-      "role": "Fullstack · Frontend Lead",
-      "lede": "Internal ERP for an oil and gas joint venture: HR, workflow automation, operations.",
-      "bullets": [
-        "Led the 3-person frontend team and built NestJS/PostgreSQL APIs for business modules.",
-        "Built a drag-and-drop builder that generates forms and workflows from a JSON schema instead of hand-coding them.",
-        "Added a Storybook library, i18n, Excel import/export and QR-code attendance."
-      ]
-    },
-    "evn": {
-      "title": "EVN HCMC",
-      "role": "Fullstack · Frontend Lead",
-      "tag": "Real-time",
-      "lede": "Web and mobile system to manage construction sites, field tickets, staff and warehouses.",
-      "bullets": [
-        "Led the 3-person web team: set up the codebase and conventions, planned the roadmap with BA and backend.",
-        "Kept large tables and live Vietmap tracking responsive with memoization and zoom-level marker grouping.",
-        "Built a livestream with replay, approval and live comments, and FCM push to field workers."
-      ]
-    },
-    "intl": {
-      "title": "Internal portals",
-      "role": "Frontend Developer",
-      "lede": "HR, CRM, sales and inventory portals for internal teams.",
-      "bullets": [
-        "Built 6+ internal React portals.",
-        "Mentored interns and junior developers."
-      ]
-    }
+    "built": "Built with Next.js, Motion and three.js."
   }
 }

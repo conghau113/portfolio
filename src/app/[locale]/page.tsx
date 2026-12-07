@@ -1,13 +1,18 @@
 import { getMessages, setRequestLocale } from 'next-intl/server';
-import MotionProvider from '@/components/MotionProvider';
 import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
-import { About, AiWorkflow, Architecture, Marquee, Proof } from '@/components/Sections';
-import { Contact, Path, Skills, Work } from '@/components/Work';
-import { formatPeriod, projects, type ProjectText } from '@/content/projects';
+import WorkIndex from '@/components/WorkIndex';
+import Featured from '@/components/Featured';
+import About from '@/components/About';
+import { Contact, Experience } from '@/components/Contact';
+import { SmoothScroll } from '@/components/SmoothScroll';
+import { VISUALS } from '@/components/visuals';
+import { projects, type ProjectText } from '@/content/projects';
+import { years } from '@/lib/text';
 import type en from '../../../messages/en.json';
 
 type Messages = typeof en;
+const EMAIL = 'conghau1132000@gmail.com';
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -15,31 +20,29 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const m = (await getMessages()) as unknown as Messages;
   const text = m.projects as Record<string, ProjectText>;
 
-  // one list drives both the dossiers and the timeline
-  const cards = projects.map((p) => ({ ...p, ...text[p.id], period: formatPeriod(p, m.common.now) }));
-  const rows = [
-    ...cards.filter((c) => c.inPath !== false).map((c) => ({ title: c.title, role: c.role, date: c.period, from: c.from, to: c.to })),
-    ...m.path.extra.map((x) => ({ title: x.title, role: x.role, date: x.date, from: x.from, to: x.to })),
-  ];
-  const today = new Date();
-  const nowM = today.getFullYear() * 12 + today.getMonth();
+  const items = projects.map((p) => ({
+    ...text[p.id],
+    id: p.id,
+    years: years(p, m.common.now),
+    stack: p.stack,
+    repo: p.repo,
+    live: p.live,
+    featured: p.featured,
+    art: VISUALS[p.visual ?? 'generic'] ?? VISUALS.generic,
+  }));
+  const feat = projects.find((p) => p.featured);
 
   return (
-    <>
-      <MotionProvider />
-      <Nav t={m.nav} other={locale === 'vi' ? 'en' : 'vi'} />
-      <main>
+    <SmoothScroll>
+      <Nav t={{ ...m.nav, skip: m.common.skip }} other={locale === 'vi' ? 'en' : 'vi'} email={EMAIL} />
+      <main id="main">
         <Hero t={m.hero} />
-        <Marquee items={m.marquee} />
+        <WorkIndex t={m.work} items={items} />
+        {feat?.repo && <Featured t={m.featured} repo={feat.repo} art={VISUALS[feat.visual ?? 'generic']} />}
         <About t={m.about} />
-        <Proof t={m.proof} />
-        <Architecture t={m.arch} />
-        <AiWorkflow t={m.ai} />
-        <Work t={m.work} items={cards} />
-        <Skills t={{ ...m.skills, items: m.skills.items as [string, string][] }} />
-        <Path t={m.path} rows={rows} nowLabel={m.common.now} nowM={nowM} />
+        <Experience t={m.experience} />
       </main>
-      <Contact t={m.contact} locale={locale} />
-    </>
+      <Contact t={m.contact} email={EMAIL} locale={locale} />
+    </SmoothScroll>
   );
 }

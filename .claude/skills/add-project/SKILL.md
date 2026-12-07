@@ -21,10 +21,10 @@ If the input is only a description, ask the user for: dates, role, team size, st
 
 Present to the user:
 1. Metadata for `src/content/projects.json`: `id` (short slug), `from`, `to` (null if ongoing), `kind` (personal/client/internal), `stack` (≤7 defining items), `repo`/`live` if public, `visual` (`generic` or an existing key).
-2. English text: `title`, `role`, optional `tag`, `lede`, 2–4 `bullets`.
+2. English text: `title`, `field`, `role`, `lede`, 2–3 `bullets`.
 3. Vietnamese text for the same keys, written naturally.
 4. A sources table: each number or strong claim → the file it came from.
-5. Optional follow-ups: new proof metrics, about/hero wording, a screenshot to capture.
+5. Optional follow-ups: featured stats, about/hero wording, a screenshot to capture.
 
 Follow `.claude/rules/content.md`. Never invent metrics; if something useful is unmeasured, say so and suggest how to measure it.
 

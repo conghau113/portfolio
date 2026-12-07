@@ -13,22 +13,22 @@ The developer works on Windows with pnpm. Do not install packages from another O
 
 ## Stack
 
-Next.js 16 App Router (`src/proxy.ts`, not middleware), React 19, TypeScript strict, Tailwind CSS 4 (+ plain CSS in `src/app/*.css`), next-intl 4, GSAP 3 (ScrollTrigger, MotionPath) + `@gsap/react`, Lenis, three.js (plain, no R3F). Fonts are self-hosted: Archivo (wdth axis) and Newsreader italic via `@fontsource-variable`, JetBrains Mono from `public/fonts` (`src/app/fonts.css`); all include Vietnamese.
+Next.js 16 App Router (`src/proxy.ts`, not middleware), React 19, TypeScript strict, Tailwind CSS 4 (+ plain CSS in `src/app/globals.css` and `site.css`), next-intl 4, Motion for React (`motion/react`), Lenis, three.js (plain, no R3F). One font: Mona Sans via `@fontsource-variable/mona-sans` (wght + wdth axes, includes Vietnamese).
 
 ## Where things live
 
 - `messages/en.json`, `messages/vi.json` — ALL user-facing text. Same shape in both files.
 - `src/content/projects.json` — project metadata (dates, stack, links, visual); order = page order, newest first. Types and date formatting in `src/content/projects.ts`.
 - `src/app/[locale]/page.tsx` — server component: loads messages, merges projects, passes plain props down.
-- `src/components/` — `Hero`, `ExtractionLens` (WebGL drop that reads the portrait as glyphs), `MotionProvider` (Lenis + ticker + blur + colour flow + hover wiring), `Sections` (marquee, about, proof ledger, architecture, AI), `Work` (dossiers, skills, Gantt path, contact/footer), `visuals.ts` (placeholder SVG art).
-- `src/lib/anim.ts` — `wipeLines`, `countUp`, `NO_REDUCE`; `src/lib/interactions.ts` — `scramble` (decode hover) and `magnetic`; `src/lib/motion.ts` — shared velocity state.
-- Design idea: **extraction** (raw input → structured, verified data). Reuse its marks: mono labels, bracket corners, scan lines, decode hovers. Hover hooks: `data-scramble` (+ `data-scramble-target`), `data-magnetic="0.3"`.
+- `src/components/` — `Nav` (wordmark, language, CTA, full-screen menu), `Hero` (+ `LiquidInk`: WebGL ink that follows the cursor over the cut-out portrait and shows a lime halftone inside), `WorkIndex` (all projects in one table; hover preview, click to expand), `Featured` (invoice platform case study), `About`, `Contact` (also `Experience`), `SmoothScroll` (Lenis + MotionConfig), `visuals.ts` (placeholder SVG art).
+- `src/lib/ease.ts` — `EASE`, `reveal()`; `src/lib/text.ts` — `years()`.
+- Design: paper `#f4f4ed`, moss `#282c20`, lime `#d2ff00` (after landonorris.com); sections slide over each other as rounded sheets. Labels are Mona Sans caps, not monospace. Keep copy short: the site is a summary, the CV has the detail.
 - `scripts/check-content.mjs` — content validator (also a Claude Code hook).
 
 ## Content model
 
-- A project = one entry in `src/content/projects.json` + `projects.<id>` in BOTH message files (`title`, `role`, optional `tag`, `lede`, `bullets`).
-- The dossiers and the Gantt timeline are both generated from that list. Education rows live in `path.extra` (with `from`/`to`), the FPT band in `path.company`. Proof items carry a `src` line shown on hover.
+- A project = one entry in `src/content/projects.json` + `projects.<id>` in BOTH message files (`title`, `field`, `role`, `lede`, `bullets`).
+- The work index is generated from that list (order = page order). The project with `featured: true` and a `repo` also gets the case-study section (`featured` in messages). Experience rows live in `experience.items`.
 - To add or refresh a project, use the skills: `/add-project <folder or description>` and `/sync-project <id> [folder]`. Local source folders are recorded in `.claude/sources.local.json` (gitignored; see `.claude/sources.example.json`).
 
 ## Non-negotiables
@@ -37,7 +37,7 @@ Next.js 16 App Router (`src/proxy.ts`, not middleware), React 19, TypeScript str
 - en and vi change together, in the same edit. Vietnamese must read naturally (not word-for-word); keep tech terms in English.
 - No secrets, phone numbers or home address on the site. Email, GitHub and LinkedIn are public.
 - Respect `prefers-reduced-motion`; the site must be fully readable with no JS and with motion off.
-- Ask before adding a dependency, changing the design language (colours, fonts) or touching `LiquidPortrait` shaders.
+- Ask before adding a dependency, changing the design language (colours, fonts) or touching the `LiquidInk` shaders.
 
 ## Done means
 

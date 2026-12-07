@@ -1,22 +1,132 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { Link } from '@/i18n/navigation';
+import { EASE } from '@/lib/ease';
+import { useLenis } from './SmoothScroll';
 
-type NavText = { proof: string; work: string; skills: string; contact: string; switchLabel: string; switchAria: string };
+export type NavText = {
+  work: string; about: string; experience: string; contact: string;
+  cta: string; menu: string; close: string; home: string; switchLabel: string; switchAria: string; skip: string;
+};
 
-export default function Nav({ t, other }: { t: NavText; other: 'en' | 'vi' }) {
+const LINKS = ['work', 'about', 'experience', 'contact'] as const;
+
+export default function Nav({ t, other, email }: { t: NavText; other: 'en' | 'vi'; email: string }) {
+  const [open, setOpen] = useState(false);
+  const [onHero, setOnHero] = useState(true);
+  const lenis = useLenis();
+  const btn = useRef<HTMLButtonElement>(null);
+  const first = useRef<HTMLAnchorElement>(null);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, 'change', (y) => setOnHero(y < 120));
+
+  // the lime CTA would vanish on the lime contact section, so it steps aside there
+  const [onContact, setOnContact] = useState(false);
+  useEffect(() => {
+    const el = document.getElementById('contact');
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setOnContact(e.isIntersecting), { rootMargin: '0px 0px -85% 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (open) {
+      lenis?.stop();
+      document.documentElement.style.overflow = 'hidden';
+      requestAnimationFrame(() => first.current?.focus());
+    } else {
+      lenis?.start();
+      document.documentElement.style.overflow = '';
+    }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && open) { setOpen(false); btn.current?.focus(); } };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, lenis]);
+
+  const go = (id: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    setOpen(false);
+    const el = document.getElementById(id);
+    if (!el) return;
+    // wait one frame so Lenis is running again
+    requestAnimationFrame(() => {
+      if (lenis) lenis.scrollTo(el, { offset: -72, duration: 1.4 });
+      else el.scrollIntoView({ behavior: 'smooth' });
+    });
+  };
+
   return (
-    <nav className="nav" aria-label="Main">
-      <a className="brand" href="#top">NCH</a>
-      <ul>
-        <li className="hide-sm"><a href="#proof">{t.proof}</a></li>
-        <li><a href="#work">{t.work}</a></li>
-        <li className="hide-sm"><a href="#skills">{t.skills}</a></li>
-        <li><a href="#contact">{t.contact}</a></li>
-        <li>
-          <Link className="lang" href="/" locale={other} hrefLang={other} aria-label={t.switchAria}>
+    <>
+      <a className="skip" href="#main">{t.skip}</a>
+      <header className="nav" data-open={open || undefined}>
+        <a href="#top" className="wordmark" aria-label={t.home} data-hide={!onHero && !open ? '' : undefined} onClick={go('top')}>
+          <span>Nguyễn Công</span>
+          <strong>Hậu</strong>
+        </a>
+        <div className="nav-r">
+          <Link className="pill pill-paper" href="/" locale={other} hrefLang={other} aria-label={t.switchAria}>
             {t.switchLabel}
           </Link>
-        </li>
-      </ul>
-    </nav>
+          <a className="pill pill-lime hide-sm" href={`mailto:${email}`} data-hide={onContact ? '' : undefined}>{t.cta}</a>
+          <button
+            ref={btn}
+            type="button"
+            className="pill pill-moss burger"
+            aria-expanded={open}
+            aria-controls="menu"
+            onClick={() => setOpen((o) => !o)}
+          >
+            <span className="sr-only">{open ? t.close : t.menu}</span>
+            <i aria-hidden="true" /><i aria-hidden="true" />
+          </button>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            id="menu"
+            className="menu"
+            aria-label="Menu"
+            initial={{ clipPath: 'inset(0 0 100% 0 round 0 0 32px 32px)' }}
+            animate={{ clipPath: 'inset(0 0 0% 0 round 0 0 0px 0px)' }}
+            exit={{ clipPath: 'inset(0 0 100% 0 round 0 0 32px 32px)' }}
+            transition={{ duration: 0.8, ease: EASE }}
+          >
+            <ul>
+              {LINKS.map((k, i) => (
+                <li key={k}>
+                  <motion.a
+                    ref={i === 0 ? first : undefined}
+                    href={`#${k}`}
+                    onClick={go(k)}
+                    initial={{ y: '110%' }}
+                    animate={{ y: 0 }}
+                    exit={{ y: '110%', transition: { duration: 0.3 } }}
+                    transition={{ duration: 0.8, ease: EASE, delay: 0.15 + i * 0.06 }}
+                  >
+                    <span className="n" aria-hidden="true">0{i + 1}</span>
+                    {t[k]}
+                  </motion.a>
+                </li>
+              ))}
+            </ul>
+            <motion.a
+              className="menu-mail"
+              href={`mailto:${email}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1, transition: { delay: 0.45, duration: 0.5 } }}
+              exit={{ opacity: 0, transition: { duration: 0.2 } }}
+            >
+              {email}
+            </motion.a>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

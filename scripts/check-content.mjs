@@ -79,7 +79,7 @@ if (!errors.length) {
     for (const [loc, m] of [['en', en], ['vi', vi]]) {
       const t = m.projects?.[p.id];
       if (!t) { errors.push(`messages/${loc}.json: projects.${p.id} is missing`); continue; }
-      for (const k of ['title', 'role', 'lede']) if (!t[k]) errors.push(`messages/${loc}.json: projects.${p.id}.${k} is empty`);
+      for (const k of ['title', 'field', 'role', 'lede']) if (!t[k]) errors.push(`messages/${loc}.json: projects.${p.id}.${k} is empty`);
       if (!Array.isArray(t.bullets) || !t.bullets.length) errors.push(`messages/${loc}.json: projects.${p.id}.bullets needs at least one item`);
     }
   }

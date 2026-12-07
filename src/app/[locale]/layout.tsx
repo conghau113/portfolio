@@ -3,11 +3,9 @@ import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
-import '@fontsource-variable/archivo/wdth.css';
-import '@fontsource-variable/newsreader/wght-italic.css';
-import '../fonts.css';
+import '@fontsource-variable/mona-sans/standard.css';
 import '../globals.css';
-import '../sections.css';
+import '../site.css';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
   ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');
@@ -30,10 +28,10 @@ export async function generateMetadata({ params }: Omit<Props, 'children'>): Pro
   };
 }
 
-export const viewport: Viewport = { themeColor: '#000000', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#f4f4ed', width: 'device-width', initialScale: 1 };
 
-// Adds .m when motion is allowed, and .ready after 3.5 s so nothing can stay hidden.
-const motionFlag = `(function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('m');window.__pf=setTimeout(function(){d.classList.add('ready')},3500)})();`;
+// .js lets CSS run the hero intro and keep Motion's hidden starting states; without JS everything stays visible.
+const jsFlag = `document.documentElement.classList.add('js')`;
 
 export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
@@ -42,7 +40,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: motionFlag }} />
+        <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
       </head>
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>

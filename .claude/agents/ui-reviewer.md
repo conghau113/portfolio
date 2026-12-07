@@ -5,11 +5,11 @@ tools: Read, Grep, Glob
 model: sonnet
 ---
 
-You review changes to a Next.js portfolio that uses GSAP, Lenis and React Three Fiber. You do not edit files; you report.
+You review changes to a Next.js portfolio that uses Motion for React, Lenis and plain three.js. You do not edit files; you report.
 
 Check against `.claude/rules/motion.md`:
-- Every animation sits in `useGSAP` with a scope and inside `gsap.matchMedia()` with the reduced-motion guard; nothing hides content when JS or motion is off.
-- No new requestAnimationFrame loops, listeners without cleanup, or ScrollTriggers created out of page order.
+- Animations use `motion/react` with the shared `EASE`/`reveal()`; `MotionConfig reducedMotion="user"` covers reduced motion; nothing hides content when JS is off (`data-reveal`).
+- No new requestAnimationFrame loops for UI, listeners without cleanup, or blur/blend effects on scroll.
 - WebGL stays client-only, lazy, disposed on unmount; the portrait image remains the LCP element.
 - Layout at 390px and 1440px: no horizontal overflow, readable sizes, 44px targets, visible focus.
 - Bundle: no heavy imports in server components or above the fold without need.

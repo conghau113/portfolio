@@ -11,7 +11,7 @@ Input: $ARGUMENTS (first word = project id, optional second = folder path)
 ## 1. Locate the source
 
 - Folder = the path argument, else `.claude/sources.local.json` → `<id>.path`. If neither exists, ask the user for the folder and remind them they can run `/add-dir <folder>` so reads don't prompt.
-- Read the current entry: `src/content/projects.json` (`id`) and `projects.<id>` in both message files. Note any proof metrics in `messages/*.json → proof.items` that come from this project.
+- Read the current entry: `src/content/projects.json` (`id`) and `projects.<id>` in both message files. Note any numbers in `messages/*.json → featured.stats` that come from this project.
 
 ## 2. Find what changed
 
@@ -26,10 +26,10 @@ Show the user, before editing:
 - What is new (features, milestones), what is outdated, and what should be removed.
 - Updated `stack` if the dependencies changed.
 - Updated or new numbers, each with its source file and date. Keep the old number if no newer measured value exists.
-- The exact en and vi text changes, and any proof/about items to update.
+- The exact en and vi text changes, and any featured/about items to update.
 
 ## 4. Apply after approval
 
-- Edit `src/content/projects.json` and `projects.<id>` in both message files (and proof items if approved).
+- Edit `src/content/projects.json` and `projects.<id>` in both message files (and featured stats if approved).
 - Set `lastSynced` to today in `.claude/sources.local.json`.
 - Run `pnpm check`, then show the changed card at `/en` and `/vi`.

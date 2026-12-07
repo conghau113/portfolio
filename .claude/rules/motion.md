@@ -7,13 +7,11 @@ paths:
 
 # Motion, WebGL and UI rules
 
-- One loop only: everything animates from `gsap.ticker` (Lenis is driven by it in `MotionProvider`). Never add another `requestAnimationFrame` loop; read scroll velocity from `motion.v`.
-- In components, animate inside `useGSAP(() => { ... }, { scope })` and wrap motion in `gsap.matchMedia()` with `NO_REDUCE` so it reverts cleanly and respects reduced motion.
-- ScrollTriggers must be created top-to-bottom in page order (pins change positions below them). After layout changes call `ScrollTrigger.refresh()` rather than hard-coding offsets.
-- Reuse helpers: `wipeLines` for heading/caption reveals (render lines with `<Lines>`), `countUp` for numbers, `data-mb` to opt an element into the motion blur.
-- Initial hidden states must not hide content for no-JS or reduced-motion users (see the `.m:not(.ready)` pattern in `globals.css`).
-- Page colours come from `zone(bg, fg)` on each section; don't hard-code section backgrounds elsewhere.
-- WebGL (`ExtractionLens`): client-only via `next/dynamic` with `ssr: false`, started after idle; it renders only over the portrait box. The portrait `<Image priority>` (CSS grayscale matching the shader grade) stays the LCP element. Dispose GPU resources on unmount. Ask before changing shaders.
-- Hover effects must not delay reading: scramble resolves in ~0.35 s; give every hover a keyboard `:focus-visible` twin and a sensible `(hover: none)` state.
-- Performance budget: keep the home page JS lean; lazy-load heavy code; images through `next/image` with `sizes`. Check Lighthouse on mobile after visual changes.
-- Accessibility: visible focus states, 44px touch targets, real text (not images of text), `aria-hidden` on decorative duplicates (marquees, split letters).
+- Animation library: **Motion for React** (`motion/react`). Scroll: Lenis, driven by Motion's `frame` loop in `SmoothScroll.tsx` (off for reduced motion and touch). Don't add GSAP or another rAF loop for UI; the WebGL ink keeps its own loop and sleeps when idle.
+- One easing everywhere: `EASE` / `--ease` = `cubic-bezier(.65,.05,0,1)`. Scroll reveals use `reveal(delay)` from `src/lib/ease.ts` (it adds `data-reveal`, which `globals.css` un-hides when JS is off).
+- The hero intro is CSS keyframes (runs before hydration, `.js` class set in `<head>`), not Motion, so the first paint is never blank.
+- Prefer transforms and opacity. No `filter: blur`, no `mix-blend-mode` on large text, no scroll-linked effects on many nodes: they were the cause of janky scrolling in v1.
+- Scroll-linked values: use page `scrollY` with function transforms (`useTransform(scrollY, v => ...)`). Target-based `useScroll({ target })` driving opacity gave wrong values with the overlapping sheets; check in the browser if you use it.
+- WebGL (`LiquidInk`): client-only, loaded on idle, paints only the ink layer over the portrait box; the `<Image priority>` stays the LCP element and is never distorted. Dispose GPU resources on unmount. Ask before changing shaders.
+- Hover effects need a `(hover: none)` state and a keyboard twin. Touch targets ≥ 44px. Decorative duplicates get `aria-hidden`.
+- Performance: lazy-load heavy code, images via `next/image` with `sizes`, check Lighthouse on mobile after visual changes.

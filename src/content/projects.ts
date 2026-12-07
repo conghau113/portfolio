@@ -24,7 +24,7 @@ export type ProjectMeta = {
   inPath?: boolean;
 };
 
-export type ProjectText = { title: string; role: string; tag?: string; lede: string; bullets: string[] };
+export type ProjectText = { title: string; field: string; role: string; lede: string; bullets: string[] };
 
 export const projects = data as ProjectMeta[];
 
