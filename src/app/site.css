@@ -139,11 +139,11 @@ html:not(.js) .row-b { height: auto !important; opacity: 1 !important; }
 
 .peek { position: fixed; left: 0; top: 0; z-index: 30; width: 0; height: 0; pointer-events: none; }
 .peek-card {
-  position: absolute; left: 36px; top: -140px; width: 368px; padding: 8px; border-radius: 22px;
-  background: var(--color-paper); box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .7);
+  position: absolute; left: 36px; top: -136px; width: 356px; padding: 2px; border-radius: 20px;
+  background: rgba(244, 244, 237, .3); box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .7);
 }
-/* a paper frame lifts the dark artwork off the dark index */
-.peek-card svg { aspect-ratio: 4 / 3; height: auto; border-radius: 15px; }
+/* a thin, soft light frame lifts the dark artwork off the dark index */
+.peek-card svg { aspect-ratio: 4 / 3; height: auto; border-radius: 18px; }
 
 /* ---------- featured ---------- */
 .feat { position: relative; z-index: 6; margin-top: -32px; border-radius: 32px 32px 0 0; background: var(--color-paper); padding: 136px 0 144px; }
