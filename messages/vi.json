@@ -18,11 +18,11 @@
     "eyebrow": "Fullstack developer · TP. Hồ Chí Minh",
     "first": "Nguyễn",
     "last": "Công Hậu",
-    "pitch": "Mình xây dựng ứng dụng doanh nghiệp trọn vẹn từ đầu đến cuối với React/Next.js, NestJS và PostgreSQL, và đã dẫn dắt các team frontend từ lên kế hoạch đến UAT.",
+    "pitch": "Mình xây dựng ứng dụng web doanh nghiệp ở cả hai phía: giao diện React/Next.js, API NestJS và dữ liệu PostgreSQL. Mình đã làm Frontend Lead cho ba dự án, từ khâu lên kế hoạch đến UAT.",
     "status": "Đang tìm cơ hội mới",
     "ctaWork": "Xem dự án",
     "ctaContact": "Liên hệ",
-    "hint": "Rê chuột lên ảnh: giọt nước đọc ảnh thành dữ liệu.",
+    "hint": "Di chuột trên ảnh chân dung để xem ảnh được đọc thành dữ liệu.",
     "photoAlt": "Ảnh chân dung Nguyễn Công Hậu",
     "tagline": "fullstack · AI-native",
     "scanIdle": "đang quét…",
@@ -51,14 +51,14 @@
     "facts": [
       {
         "k": "Kinh nghiệm",
-        "v": "4+ năm · FPT IS"
+        "v": "4+ năm tại FPT IS"
       },
       {
-        "k": "Dẫn dắt",
-        "v": "3 team frontend"
+        "k": "Frontend Lead",
+        "v": "3 dự án"
       },
       {
-        "k": "Làm việc với",
+        "k": "Quy trình AI",
         "v": "Claude Code · Cursor"
       }
     ]
@@ -79,7 +79,7 @@
   ],
   "about": {
     "label": "Giới thiệu",
-    "text": "Mình xây dựng ứng dụng doanh nghiệp trọn vẹn với React/Next.js, NestJS và PostgreSQL, và đã dẫn dắt các team frontend từ lên kế hoạch đến UAT. Ngoài công việc, mình đang tự xây một SaaS multi-tenant với Row-Level Security, contract Zod type-safe, job Redis/BullMQ và một pipeline AI đọc ảnh hóa đơn. Mình làm việc với Claude Code và Cursor mỗi ngày, và mọi thay đổi do AI viết đều phải qua test tự động.",
+    "text": "Bốn năm tại FPT Information System đưa mình qua các nền tảng doanh nghiệp cho bất động sản, dầu khí và vận hành hiện trường của ngành điện. Mình làm Frontend Lead ở ba dự án và viết API NestJS/PostgreSQL ở hai dự án trong số đó. Song song, mình tự xây Invoice Intelligence Platform để đào sâu system design và AI: cô lập tenant, job chạy nền, trích xuất bằng LLM có đo lường và hỏi đáp kèm trích dẫn. Mình coi trọng ranh giới rõ ràng, chất lượng đo được và những quyết định giải thích được.",
     "stats": [
       {
         "n": 4,
@@ -107,43 +107,43 @@
       "Đo bằng số,",
       "không bằng lời."
     ],
-    "note": "Số liệu lấy từ CV của mình. Phần lớn đến từ các báo cáo test, đánh giá và load test của nền tảng hóa đơn; hai số cuối đến từ dự án khách hàng.",
+    "note": "Bảy số đầu lấy từ các báo cáo test, đánh giá và load test của Invoice Intelligence Platform, đều có trong repository công khai. Hai số cuối đến từ dự án khách hàng tại FPT.",
     "items": [
       {
         "n": "2,000+",
         "c": "Test tự động",
-        "p": "Bao gồm test chéo tenant trên PostgreSQL thật trong CI.",
+        "p": "Gồm cả test cô lập dữ liệu giữa các tenant trên PostgreSQL thật trong CI.",
         "src": "Invoice platform · bộ test CI"
       },
       {
         "n": "93/100",
         "c": "Trích xuất hóa đơn",
-        "p": "Hóa đơn mẫu đúng toàn bộ trường quan trọng, có người duyệt lại.",
-        "src": "Invoice platform · đánh giá trích xuất"
+        "p": "Hóa đơn synthetic đúng cả 8 trường quan trọng, tính trên kết quả của model trước khi người duyệt.",
+        "src": "Invoice platform · đánh giá trích xuất, 11/2026"
       },
       {
         "n": "0/24",
         "c": "Prompt injection",
-        "p": "Số tấn công vượt qua được lớp bảo vệ trích xuất và hỏi đáp.",
-        "src": "Invoice platform · test prompt injection"
+        "p": "Câu injection giấu trong hóa đơn test; không câu nào làm đổi giá trị trích xuất.",
+        "src": "Invoice platform · đánh giá trích xuất"
       },
       {
         "n": "$0.0045",
         "c": "Chi phí mỗi tài liệu",
-        "p": "Được theo dõi ở mọi lần trích xuất.",
-        "src": "Invoice platform · theo dõi chi phí"
+        "p": "Theo giá niêm yết trên bộ 100 hóa đơn đánh giá. Thực trả: $0 nhờ free tier.",
+        "src": "Invoice platform · đánh giá trích xuất"
       },
       {
         "n": "0.87",
         "c": "RAG hit@5",
-        "p": "Độ chính xác trích dẫn 0.90 trên các câu trả lời đã xác minh.",
+        "p": "Trên 45 lượt tra cứu (bộ 30 câu hỏi chuẩn, chạy 3 lần). Citation precision: 0.90.",
         "src": "Invoice platform · đánh giá RAG"
       },
       {
         "n": "≈20",
         "s": "ms",
         "c": "Độ trễ p95",
-        "p": "Với 20 người dùng đồng thời trong load test k6, trên môi trường local.",
+        "p": "Request đọc với 20 người dùng đồng thời, k6 trên môi trường local.",
         "src": "Invoice platform · load test k6"
       },
       {
@@ -155,14 +155,14 @@
       {
         "n": "100+",
         "c": "Component dùng chung",
-        "p": "Một thư viện UI cho cả 4 portal DATAX.",
+        "p": "Một thư viện UI dùng chung cho cả 4 portal DATAX.",
         "src": "DATAX · thư viện UI dùng chung"
       },
       {
         "n": "5+",
         "s": "× ~200",
         "c": "Buổi đào tạo",
-        "p": "Đào tạo người dùng cuối ở mỗi đợt UAT và go-live của EVN.",
+        "p": "Ở mỗi đợt UAT và go-live của EVN, khoảng 200 người dùng cuối mỗi buổi.",
         "src": "EVN HCMC · UAT và go-live"
       }
     ],
@@ -204,11 +204,10 @@
     "rowB": "AI-NATIVE, CON NGƯỜI KIỂM CHỨNG —",
     "title": "Cách mình làm việc với AI",
     "items": [
-      "Bộ quy tắc dự án mà mọi task đều tuân theo",
-      "Hook chặn các lệnh rủi ro",
-      "3 subagent: review code, kiểm tra bảo mật, test trên trình duyệt",
-      "6 skill tự viết cho các việc lặp lại",
-      "Một bước kiểm tra mức hiểu trước mỗi lần merge"
+      "Lên kế hoạch: mỗi task có phạm vi và tiêu chí “xong khi” kiểm được; agent đề xuất, mình duyệt",
+      "Viết code: bộ quy tắc dự án cho mọi task, hook chặn các lệnh rủi ro",
+      "Kiểm chứng: test trên database và trình duyệt thật, 3 subagent review, bảo mật và giao diện",
+      "Review: 6 skill tự viết cho các bước lặp lại, bước kiểm tra mức hiểu trước mỗi lần merge"
     ]
   },
   "work": {
@@ -234,6 +233,20 @@
       "Mình làm việc",
       "với gì."
     ],
+    "tiers": [
+      {
+        "k": "Đã dùng cho khách hàng",
+        "v": "React, Next.js, TypeScript, NestJS, PostgreSQL, Keycloak, Redis"
+      },
+      {
+        "k": "Đã xây trong dự án cá nhân",
+        "v": "BullMQ, FastAPI, pgvector, RAG, đánh giá LLM"
+      },
+      {
+        "k": "Mới tìm hiểu, chưa triển khai",
+        "v": "Micro-frontend"
+      }
+    ],
     "items": [
       [
         "Phát triển AI-native",
@@ -257,7 +270,7 @@
       ],
       [
         "Kiến trúc",
-        "SaaS multi-tenant, BFF, micro-frontend, job idempotent, backoff, circuit breaker, ADR"
+        "SaaS multi-tenant, BFF, API contract-first, job idempotent, backoff, circuit breaker, ADR"
       ],
       [
         "Bảo mật",
@@ -305,7 +318,7 @@
       "from": "2022-06",
       "to": "2026-10"
     },
-    "legend": "Mỗi thanh là thời gian của một dự án; dải mờ phía sau là thời gian mình làm tại FPT."
+    "legend": "Mỗi thanh là một dự án mình được giao; dải nền phía sau là thời gian mình làm việc tại FPT."
   },
   "contact": {
     "title": [
@@ -323,29 +336,30 @@
     "availabilityValue": "Đang tìm cơ hội mới",
     "elsewhere": "Kênh khác",
     "top": "Lên đầu trang",
-    "rights": "© 2026 Nguyễn Công Hậu"
+    "rights": "© 2026 Nguyễn Công Hậu",
+    "copyFailed": "Không copy được, hãy chọn địa chỉ"
   },
   "projects": {
     "inv": {
       "title": "Invoice Intelligence Platform",
-      "role": "Dự án cá nhân",
+      "role": "Dự án cá nhân · tự làm cùng AI agent",
       "tag": "AI · RAG",
-      "lede": "SaaS multi-tenant biến hóa đơn (XML, PDF, ảnh) thành dữ liệu đã xác minh và trả lời câu hỏi kèm nguồn trích dẫn.",
+      "lede": "SaaS multi-tenant biến hóa đơn XML, PDF và ảnh thành dữ liệu đã kiểm tra để người dùng duyệt, rồi trả lời câu hỏi kèm trích dẫn. Chạy local; bản demo công khai chưa được host.",
       "bullets": [
-        "Cô lập tenant chặt chẽ bằng PostgreSQL Row-Level Security (Drizzle).",
-        "Một schema Zod dùng chung cho form React, NestJS API và output của LLM.",
-        "Job BullMQ có idempotency, retry, rate limiting và circuit breaker.",
-        "Diễn tập sự cố giúp tìm và sửa tận gốc một lỗi mất job trên Redis."
+        "Cô lập tenant bằng PostgreSQL Row-Level Security, chứng minh bằng test chéo tenant trên database thật.",
+        "Dùng một schema Zod chung cho form React, NestJS API và output của LLM.",
+        "Đo trích xuất trên 100 hóa đơn synthetic và hỏi đáp trên bộ 30 câu chuẩn; báo cáo có trong repo.",
+        "Diễn tập sự cố trên pipeline BullMQ, tìm và sửa tận gốc một lỗi mất job trên Redis."
       ]
     },
     "datax": {
       "title": "DATAX",
-      "role": "Frontend Lead · team 3 người",
+      "role": "Frontend Lead · dẫn dắt 3 developer",
       "lede": "ERP bất động sản multi-tenant với 4 portal và một trang landing công khai.",
       "bullets": [
-        "Dẫn dắt việc bàn giao cả 4 portal: lập kế hoạch, review code, chuẩn code.",
-        "Phân quyền theo vai trò và theo dữ liệu trên nhiều portal và tenant, đăng nhập một lần qua Keycloak.",
-        "Thiết lập cổng chất lượng CI (Jenkins, Docker, SonarQube) và upload lên S3."
+        "Dẫn dắt phần frontend của cả 4 portal: chia task, review code và chuẩn code, theo Scrum.",
+        "Thiết kế phân quyền theo vai trò và theo dữ liệu trên nhiều portal và tenant, đăng nhập một lần qua Keycloak SSO.",
+        "Xây thư viện hơn 100 component dùng chung và dựng cổng chất lượng CI với Jenkins và SonarQube."
       ]
     },
     "myvsp": {
@@ -353,9 +367,9 @@
       "role": "Fullstack · Frontend Lead",
       "lede": "ERP nội bộ cho một liên doanh dầu khí: nhân sự, tự động hóa quy trình, vận hành.",
       "bullets": [
-        "Dẫn dắt team frontend 3 người và viết API NestJS/PostgreSQL.",
-        "Công cụ kéo thả dựng workflow và form, sinh tự động từ JSON schema.",
-        "Thư viện Storybook, đa ngôn ngữ, nhập/xuất Excel và chấm công bằng QR."
+        "Dẫn dắt team frontend 3 người và viết API NestJS/PostgreSQL cho các module nghiệp vụ.",
+        "Xây công cụ kéo thả sinh form và workflow từ JSON schema, thay cho việc code tay từng màn hình.",
+        "Bổ sung thư viện Storybook, đa ngôn ngữ, nhập/xuất Excel và chấm công bằng mã QR."
       ]
     },
     "evn": {
@@ -364,9 +378,9 @@
       "tag": "Real-time",
       "lede": "Hệ thống web và mobile quản lý công trường, phiếu công việc hiện trường, nhân sự và kho.",
       "bullets": [
-        "Dựng codebase, đặt quy ước code và lên roadmap cùng BA và backend.",
-        "Giữ bảng dữ liệu lớn và bản đồ Vietmap theo dõi trực tiếp luôn mượt nhờ gom marker theo mức zoom.",
-        "Livestream có xem lại, duyệt và bình luận trực tiếp; đẩy thông báo tới nhân viên hiện trường qua FCM."
+        "Dẫn dắt team web 3 người: dựng codebase, đặt quy ước code, lên roadmap cùng BA và backend.",
+        "Giữ bảng dữ liệu lớn và bản đồ Vietmap theo dõi trực tiếp luôn mượt nhờ memoization và gom marker theo mức zoom.",
+        "Xây livestream có xem lại, duyệt và bình luận trực tiếp, cùng thông báo đẩy FCM tới nhân viên hiện trường."
       ]
     },
     "intl": {

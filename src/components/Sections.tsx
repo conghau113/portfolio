@@ -29,7 +29,8 @@ export function Marquee({ items }: { items: string[] }) {
     });
   });
   return (
-    <div className="marq" aria-label={items.join(', ')}>
+    <div className="marq">
+      <p className="sr-only">{items.join(', ')}</p>
       <div ref={row} className="marq-row" aria-hidden="true">
         {[...items, ...items].map((s, i) => <span key={i}>{s}</span>)}
       </div>

@@ -73,7 +73,7 @@ export default function Hero({ t }: { t: HeroText }) {
       </div>
 
       <div className="hero-copy">
-        <p className="status" data-intro><i aria-hidden="true" />{t.status}<span className="sep" aria-hidden="true">/</span>{t.eyebrow}</p>
+        <p className="status" data-intro><i aria-hidden="true" />{t.status}<span className="sep" aria-hidden="true">/</span><span className="eb">{t.eyebrow}</span></p>
         <h1 className="name" aria-label={`${t.first} ${t.last}`}>
           <span className="ln" aria-hidden="true">{chars(t.first)}</span>
           <span className="ln" aria-hidden="true">{chars(t.last)}</span>

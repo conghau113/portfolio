@@ -96,7 +96,7 @@ export function Work({ t, items }: { t: WorkText; items: WorkCard[] }) {
 }
 
 /* ---------------- skills ---------------- */
-export function Skills({ t }: { t: { label: string; title: string[]; items: Pair[] } }) {
+export function Skills({ t }: { t: { label: string; title: string[]; tiers: { k: string; v: string }[]; items: Pair[] } }) {
   const scope = useRef<HTMLElement>(null);
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -110,9 +110,12 @@ export function Skills({ t }: { t: { label: string; title: string[]; items: Pair
       <div className="wrap">
         <p className="label">{t.label}</p>
         <h2 className="h2" data-mb><Lines lines={t.title} serifFrom={1} /></h2>
+        <dl className="sk-tiers">
+          {t.tiers.map((x) => <div key={x.k}><dt>{x.k}</dt><dd>{x.v}</dd></div>)}
+        </dl>
         <div className="sk">
           {t.items.map(([h, p], i) => (
-            <div key={h} tabIndex={0}>
+            <div key={h}>
               <span className="idx">{pad(i + 1)}</span>
               <h3>{h}</h3>
               <p>{p}</p>
@@ -190,13 +193,13 @@ export function Path({ t, rows, nowLabel, nowM }: { t: PathText; rows: PathRow[]
 
 /* ---------------- contact + footer ---------------- */
 type ContactText = {
-  title: string[]; note: string; lead: string; email: string; copy: string; copied: string; time: string;
+  title: string[]; note: string; lead: string; email: string; copy: string; copied: string; copyFailed: string; time: string;
   location: string; availability: string; availabilityValue: string; elsewhere: string; top: string; rights: string;
 };
 const EMAIL = 'conghau1132000@gmail.com';
 
 function Clock({ locale }: { locale: string }) {
-  const [time, setTime] = useState('--:--');
+  const [time, setTime] = useState('');
   useEffect(() => {
     const fmt = new Intl.DateTimeFormat(locale === 'vi' ? 'vi-VN' : 'en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit' });
     const set = () => setTime(fmt.format(new Date()));
@@ -204,14 +207,15 @@ function Clock({ locale }: { locale: string }) {
     const id = setInterval(set, 20_000);
     return () => clearInterval(id);
   }, [locale]);
-  return <time suppressHydrationWarning>{time}</time>;
+  return time ? <><time>{time}</time>{' '}</> : null;
 }
 
 export function Contact({ t, locale }: { t: ContactText; locale: string }) {
   const scope = useRef<HTMLElement>(null);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<'idle' | 'ok' | 'fail'>('idle');
   const copy = async () => {
-    try { await navigator.clipboard.writeText(EMAIL); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* clipboard blocked: the address is visible anyway */ }
+    try { await navigator.clipboard.writeText(EMAIL); setCopied('ok'); } catch { setCopied('fail'); }
+    setTimeout(() => setCopied('idle'), 2200);
   };
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -230,13 +234,14 @@ export function Contact({ t, locale }: { t: ContactText; locale: string }) {
             <span data-scramble-target>{t.email}</span>
             <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 17 17 5M8 5h9v9" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
           </a>
-          <button type="button" className="copy" onClick={copy} aria-live="polite">
+          <button type="button" className="copy" onClick={copy}>
             <span className="mail">{EMAIL}</span>
-            <span className="state">{copied ? t.copied : t.copy}</span>
+            <span className="state" aria-hidden="true">{copied === 'ok' ? t.copied : copied === 'fail' ? t.copyFailed : t.copy}</span>
           </button>
+          <span className="sr-only" role="status">{copied === 'ok' ? t.copied : copied === 'fail' ? t.copyFailed : ''}</span>
         </div>
         <dl className="c-info">
-          <div><dt>{t.time}</dt><dd><Clock locale={locale} /> <span className="dim">{t.location}</span></dd></div>
+          <div><dt>{t.time}</dt><dd><Clock locale={locale} /><span className="dim">{t.location}</span></dd></div>
           <div><dt>{t.availability}</dt><dd><i className="dot" aria-hidden="true" />{t.availabilityValue}</dd></div>
           <div><dt>{t.elsewhere}</dt><dd className="links">
             <a href="https://github.com/conghau113" target="_blank" rel="noreferrer" data-scramble><span data-scramble-target>GitHub</span> ↗</a>

@@ -43,6 +43,7 @@
 .status { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 500 12.5px/1.4 var(--font-mono); color: rgba(239, 234, 224, .78); margin: 0 0 26px; }
 .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-ver); box-shadow: 0 0 0 0 rgba(255, 74, 43, .7); animation: pulse 2s infinite; }
 .status .sep { opacity: .4; }
+@media (max-width: 560px) { .status { row-gap: 6px; } .status .sep { display: none; } .status .eb { flex-basis: 100%; } }
 @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(255, 74, 43, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 74, 43, 0); } }
 .hero-copy > .name { max-width: none; }
 .name { font-size: clamp(52px, 7vw, 132px); font-weight: 900; letter-spacing: -0.035em; line-height: .98; color: #fff; mix-blend-mode: difference; white-space: nowrap; }
@@ -112,6 +113,7 @@
 .cell:hover .src, .cell:focus-visible .src { opacity: 1; transform: none; }
 .cell:hover, .cell:focus-visible { color: #fff; }
 @media (hover: none) { .cell .src { opacity: .8; transform: none; } }
+@media (hover: none) { .hint { display: none; } }
 @media (max-width: 900px) { .proof-head { grid-template-columns: 1fr; } .proof-head p { justify-self: start; } .ledger { grid-template-columns: 1fr 1fr; } .cell:nth-child(3n) { border-right: 1px solid rgba(239, 234, 224, .18); } .cell:nth-child(2n) { border-right: 0; } }
 @media (max-width: 560px) { .ledger { grid-template-columns: 1fr; } .cell { border-right: 0 !important; min-height: 0; } }
 
@@ -204,6 +206,11 @@
 
 /* ============ skills ============ */
 .paper .h2 { margin-bottom: clamp(28px, 4vw, 56px); }
+.sk-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; margin: -8px 0 40px; }
+.sk-tiers dt { font: 500 11.5px/1.4 var(--font-mono); letter-spacing: .02em; opacity: .65; margin-bottom: 6px; }
+.sk-tiers dt::before { content: '[ '; } .sk-tiers dt::after { content: ' ]'; }
+.sk-tiers dd { margin: 0; font-size: 15px; line-height: 1.5; font-weight: 600; }
+@media (max-width: 760px) { .sk-tiers { grid-template-columns: 1fr; gap: 16px; } }
 .sk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-left: 1px dashed rgba(13, 20, 64, .3); border-top: 1px dashed rgba(13, 20, 64, .3); }
 .sk > div { position: relative; padding: 24px 24px 28px; border-right: 1px dashed rgba(13, 20, 64, .3); border-bottom: 1px dashed rgba(13, 20, 64, .3); isolation: isolate; outline: none; transition: color .35s; }
 .sk > div::before { content: '+'; position: absolute; left: -7px; top: -14px; font-size: 20px; font-weight: 300; line-height: 1; color: var(--color-ink); transition: transform .4s cubic-bezier(.2, .8, .2, 1), color .3s; }
