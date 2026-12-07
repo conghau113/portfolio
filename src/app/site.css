@@ -1,7 +1,8 @@
 /* ---------- nav ---------- */
 .nav {
   position: fixed; inset: 0 0 auto; z-index: 50; height: 84px;
-  display: flex; align-items: center; justify-content: space-between; padding: 0 var(--pad);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));
   pointer-events: none;
 }
 .nav > * { pointer-events: auto; }
