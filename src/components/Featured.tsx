@@ -7,7 +7,7 @@ export type FeaturedText = {
   label: string; title: string; lead: string;
   steps: { h: string; p: string }[];
   stats: { v: string; l: string; n: string }[];
-  stack: string; repo: string; status: string;
+  stack: string; repo: string; status: string; note: string;
 };
 
 export default function Featured({ t, repo, art }: { t: FeaturedText; repo: string; art: string }) {
@@ -62,6 +62,7 @@ export default function Featured({ t, repo, art }: { t: FeaturedText; repo: stri
             </motion.div>
           ))}
         </dl>
+        <motion.p className="stats-note" {...reveal()}>{t.note}</motion.p>
 
         <motion.div className="feat-foot" {...reveal()}>
           <p className="feat-stack">{t.stack}</p>

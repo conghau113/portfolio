@@ -24,16 +24,15 @@
     "first": "Nguyễn",
     "last": "Công Hậu",
     "role": "Fullstack Developer",
-    "stack": "React · Next.js · NestJS · PostgreSQL",
-    "intro": "I build the screens enterprise teams use every day, and the APIs behind them. Four years at FPT IS, frontend lead on three of those projects.",
+    "intro": "I build web applications for enterprise systems, mostly with React and Next.js, and work on the API and data side with NestJS and PostgreSQL. In 4+ years at FPT IS, I was Frontend Lead on three projects.",
     "ctaWork": "See my work",
     "ctaContact": "Get in touch",
     "photoAlt": "Nguyễn Công Hậu, arms crossed, in a black polo shirt"
   },
   "work": {
-    "label": "Selected work",
-    "title": "Five projects, four years.",
-    "summary": "Three enterprise platforms where I led the frontend, years of internal tools, and one product I’m building on my own.",
+    "label": "Work",
+    "title": "Selected projects.",
+    "summary": "Four projects from my time at FPT IS (2022–2026, some ran in parallel) and one personal project I’m building now.",
     "cols": {
       "project": "Project",
       "field": "Field",
@@ -42,7 +41,7 @@
     },
     "open": "Details",
     "close": "Close",
-    "did": "What I did",
+    "did": "What I owned",
     "stack": "Stack",
     "repo": "Read the code",
     "live": "Visit the site",
@@ -53,7 +52,7 @@
       "title": "Invoice Intelligence Platform",
       "field": "AI · SaaS",
       "role": "Personal project",
-      "lede": "A multi-tenant SaaS that reads invoices, lets a person approve the data, then answers questions with the source attached. Built solo, with an AI agent under strict review.",
+      "lede": "AI-assisted invoice processing as a multi-tenant SaaS: LLM extraction, validation and human approval, then Q&A with cited sources. Built solo, with an AI coding agent under a review process.",
       "bullets": [
         "Isolated tenants with PostgreSQL Row-Level Security, tested across tenants in CI.",
         "Shared one Zod schema between the form, the API and the LLM output.",
@@ -107,35 +106,39 @@
   "featured": {
     "label": "Featured project",
     "title": "Invoice Intelligence Platform",
-    "lead": "Invoices arrive as XML, PDFs and phone photos. The platform turns them into data a person can trust, and answers questions with the original invoice cited.",
+    "lead": "A personal project for AI-assisted invoice processing, built as a multi-tenant SaaS. The focus is less on calling a model and more on the engineering around it: job queues, output validation, tenant isolation and measuring the results.",
     "steps": [
       {
         "h": "Upload",
-        "p": "XML, PDF or photo, scoped to one tenant."
+        "p": "XML, PDF or a photo; every document belongs to one tenant, isolated with PostgreSQL RLS."
+      },
+      {
+        "h": "Queue",
+        "p": "BullMQ jobs run asynchronously, with backoff retries on temporary errors."
       },
       {
         "h": "Extract",
-        "p": "An LLM fills a strict schema; rules check it."
+        "p": "XML goes through a parser. PDFs and photos go to an LLM against a JSON Schema, re-asked up to twice if invalid."
       },
       {
         "h": "Review",
-        "p": "A person approves or fixes each field."
+        "p": "Business rules flag totals and VAT; a person approves or fixes each field."
       },
       {
         "h": "Ask",
-        "p": "Answers come with the invoices they used."
+        "p": "A separate flow: only approved invoices are indexed, and every answer must cite them."
       }
     ],
     "stats": [
       {
         "v": "93/100",
         "l": "invoices fully right",
-        "n": "Synthetic test set, all 8 key fields, model output before human review."
+        "n": "All 8 key fields right on 93 of 100 synthetic invoices; model output before human review."
       },
       {
         "v": "0/24",
         "l": "injections got through",
-        "n": "Hidden in test invoices; none changed an extracted value."
+        "n": "Of 24 injection attempts hidden in test invoices, none changed an extracted value."
       },
       {
         "v": "2,000+",
@@ -145,7 +148,8 @@
     ],
     "stack": "Next.js · NestJS · FastAPI · PostgreSQL + pgvector · Redis/BullMQ · Keycloak",
     "repo": "Read the code",
-    "status": "Runs locally. A public demo is not hosted yet."
+    "status": "Runs locally. A public demo is not hosted yet.",
+    "note": "Figures come from development tests and benchmarks, not production use."
   },
   "about": {
     "label": "About",
@@ -153,15 +157,15 @@
     "points": [
       {
         "h": "Frontend lead",
-        "p": "On three client projects I planned the work, reviewed the code and took features through UAT and go-live."
+        "p": "On three client projects I planned the work, reviewed code and took features through UAT and go-live."
       },
       {
-        "h": "Both sides of the API",
-        "p": "I write the NestJS and PostgreSQL behind my screens, along with Keycloak login and Redis queues."
+        "h": "Frontend and backend",
+        "p": "Beyond the UI, I build APIs with NestJS and PostgreSQL, along with Keycloak sign-in and Redis queues."
       },
       {
         "h": "AI, with guardrails",
-        "p": "I build with Claude Code. Every task has rules, tests and a review I can explain without the agent."
+        "p": "I build with Claude Code. Every task has rules and tests, and I review each change until I can explain it without the agent."
       }
     ],
     "stackLabel": "Toolkit",
@@ -193,7 +197,7 @@
         "when": "2022 – 2026",
         "what": "FPT Information System",
         "role": "Fullstack Developer · Frontend Lead",
-        "note": "DATAX, MyVSP, EVN HCMC and internal portals."
+        "note": "Projects: DATAX, MyVSP, EVN HCMC and internal portals, some in parallel."
       },
       {
         "when": "2018 – 2023",

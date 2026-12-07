@@ -8,7 +8,7 @@ import { useLenis } from './SmoothScroll';
 const LiquidInk = dynamic(() => import('./LiquidInk'), { ssr: false });
 
 export type HeroText = {
-  status: string; first: string; last: string; role: string; stack: string; intro: string;
+  status: string; first: string; last: string; role: string; intro: string;
   ctaWork: string; ctaContact: string; photoAlt: string;
 };
 
@@ -53,7 +53,6 @@ export default function Hero({ t }: { t: HeroText }) {
         <div className="hero-copy">
           <p className="role" data-ink-text style={{ ['--i' as string]: 4 }}>
             <strong>{t.role}</strong>
-            <span>{t.stack}</span>
           </p>
           <p className="intro" data-ink-text style={{ ['--i' as string]: 5 }}>{t.intro}</p>
           <div className="ctas" style={{ ['--i' as string]: 6 }}>

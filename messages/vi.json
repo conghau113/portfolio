@@ -24,16 +24,15 @@
     "first": "Nguyễn",
     "last": "Công Hậu",
     "role": "Fullstack Developer",
-    "stack": "React · Next.js · NestJS · PostgreSQL",
-    "intro": "Mình xây những màn hình mà đội ngũ doanh nghiệp dùng mỗi ngày, cùng phần API phía sau. Bốn năm tại FPT IS, làm Frontend Lead ở ba dự án trong số đó.",
+    "intro": "Tôi phát triển ứng dụng web cho hệ thống doanh nghiệp, chủ yếu với React và Next.js, đồng thời làm API và xử lý dữ liệu với NestJS, PostgreSQL. Trong hơn 4 năm tại FPT IS, tôi đảm nhiệm vai trò Frontend Lead ở ba dự án.",
     "ctaWork": "Xem dự án",
     "ctaContact": "Liên hệ",
     "photoAlt": "Nguyễn Công Hậu khoanh tay, mặc áo polo đen"
   },
   "work": {
-    "label": "Dự án tiêu biểu",
-    "title": "Năm dự án, bốn năm.",
-    "summary": "Ba nền tảng doanh nghiệp mình làm Frontend Lead, nhiều công cụ nội bộ, và một sản phẩm mình đang tự xây.",
+    "label": "Dự án",
+    "title": "Dự án tiêu biểu.",
+    "summary": "Bốn dự án tại FPT IS (2022–2026, có giai đoạn chạy song song) và một dự án cá nhân tôi đang phát triển.",
     "cols": {
       "project": "Dự án",
       "field": "Lĩnh vực",
@@ -42,7 +41,7 @@
     },
     "open": "Chi tiết",
     "close": "Thu gọn",
-    "did": "Mình đã làm",
+    "did": "Phần tôi đảm nhận",
     "stack": "Công nghệ",
     "repo": "Xem mã nguồn",
     "live": "Xem trang",
@@ -53,7 +52,7 @@
       "title": "Invoice Intelligence Platform",
       "field": "AI · SaaS",
       "role": "Dự án cá nhân",
-      "lede": "SaaS multi-tenant đọc hóa đơn, để người dùng duyệt dữ liệu, rồi trả lời câu hỏi kèm nguồn gốc. Mình tự làm, cùng một AI agent dưới quy trình review chặt.",
+      "lede": "Nền tảng xử lý hóa đơn bằng AI theo mô hình multi-tenant SaaS: trích xuất bằng LLM, kiểm tra và duyệt dữ liệu, rồi hỏi đáp kèm nguồn trích dẫn. Tôi tự xây dựng, cùng AI coding agent theo quy trình review chặt.",
       "bullets": [
         "Cô lập tenant bằng PostgreSQL Row-Level Security, có test chéo tenant trong CI.",
         "Dùng chung một schema Zod cho form, API và output của LLM.",
@@ -107,35 +106,39 @@
   "featured": {
     "label": "Dự án nổi bật",
     "title": "Invoice Intelligence Platform",
-    "lead": "Hóa đơn đến dưới dạng XML, PDF hay ảnh chụp điện thoại. Nền tảng biến chúng thành dữ liệu đáng tin, và trả lời câu hỏi kèm đúng hóa đơn gốc.",
+    "lead": "Dự án cá nhân xử lý hóa đơn bằng AI, thiết kế theo mô hình multi-tenant SaaS. Trọng tâm không nằm ở việc gọi model, mà ở phần kỹ thuật bao quanh: hàng đợi tác vụ, kiểm tra dữ liệu đầu ra, cô lập tenant và đo chất lượng kết quả.",
     "steps": [
       {
         "h": "Tải lên",
-        "p": "XML, PDF hoặc ảnh, gắn với đúng một tenant."
+        "p": "XML, PDF hoặc ảnh; mỗi tài liệu thuộc một tenant, cô lập bằng PostgreSQL RLS."
+      },
+      {
+        "h": "Hàng đợi",
+        "p": "Tác vụ chạy bất đồng bộ trên BullMQ, tự thử lại có backoff khi lỗi tạm thời."
       },
       {
         "h": "Trích xuất",
-        "p": "LLM điền vào schema chặt, rule kiểm tra lại."
+        "p": "XML đọc bằng parser. PDF và ảnh qua LLM theo JSON Schema, sai schema thì yêu cầu lại tối đa 2 lần."
       },
       {
         "h": "Duyệt",
-        "p": "Người dùng xác nhận hoặc sửa từng trường."
+        "p": "Rule nghiệp vụ cảnh báo sai lệch tổng tiền, VAT; người dùng xác nhận hoặc sửa từng trường."
       },
       {
         "h": "Hỏi đáp",
-        "p": "Câu trả lời đi kèm các hóa đơn đã dùng."
+        "p": "Luồng riêng: chỉ hóa đơn đã duyệt được index, mọi câu trả lời phải trích dẫn nguồn."
       }
     ],
     "stats": [
       {
         "v": "93/100",
         "l": "hóa đơn đúng hoàn toàn",
-        "n": "Bộ test synthetic, đủ 8 trường chính, kết quả của model trước khi người duyệt."
+        "n": "Đúng cả 8 trường chính trên 93/100 hóa đơn synthetic; tính trên kết quả của model trước khi người duyệt."
       },
       {
         "v": "0/24",
         "l": "prompt injection lọt qua",
-        "n": "Giấu trong hóa đơn test; không câu nào làm đổi giá trị trích xuất."
+        "n": "Trong 24 ca thử prompt injection giấu trong hóa đơn test, không ca nào làm đổi giá trị trích xuất."
       },
       {
         "v": "2,000+",
@@ -145,23 +148,24 @@
     ],
     "stack": "Next.js · NestJS · FastAPI · PostgreSQL + pgvector · Redis/BullMQ · Keycloak",
     "repo": "Xem mã nguồn",
-    "status": "Đang chạy local. Chưa có bản demo công khai."
+    "status": "Đang chạy local. Chưa có bản demo công khai.",
+    "note": "Số liệu từ bộ test và benchmark trong môi trường phát triển, không phải số liệu vận hành thực tế."
   },
   "about": {
     "label": "Giới thiệu",
-    "statement": "Mình thích phần không hào nhoáng của phần mềm: những form thật dài, những quyền truy cập ai cũng quên, những bảng phải chạy nhanh với dữ liệu thật.",
+    "statement": "Tôi thích phần không hào nhoáng của phần mềm: những form thật dài, những quyền truy cập ai cũng quên, những bảng phải chạy nhanh với dữ liệu thật.",
     "points": [
       {
         "h": "Frontend Lead",
-        "p": "Ở ba dự án khách hàng, mình lên kế hoạch, review code và đưa tính năng qua UAT đến go-live."
+        "p": "Ở ba dự án khách hàng, tôi lên kế hoạch, review code và đưa tính năng qua UAT đến go-live."
       },
       {
-        "h": "Cả hai phía API",
-        "p": "Mình tự viết NestJS và PostgreSQL phía sau màn hình của mình, cùng đăng nhập Keycloak và hàng đợi Redis."
+        "h": "Frontend và backend",
+        "p": "Ngoài giao diện, tôi phát triển API với NestJS và PostgreSQL, cùng đăng nhập Keycloak và hàng đợi Redis."
       },
       {
         "h": "Dùng AI có kiểm soát",
-        "p": "Mình code cùng Claude Code. Task nào cũng có quy tắc, có test, và mình phải giải thích được mà không cần agent."
+        "p": "Tôi lập trình cùng Claude Code. Task nào cũng có quy tắc, có test, và tôi review từng thay đổi đến khi tự giải thích được mà không cần agent."
       }
     ],
     "stackLabel": "Công cụ",
@@ -193,7 +197,7 @@
         "when": "2022 – 2026",
         "what": "FPT Information System",
         "role": "Fullstack Developer · Frontend Lead",
-        "note": "DATAX, MyVSP, EVN HCMC và các portal nội bộ."
+        "note": "Các dự án: DATAX, MyVSP, EVN HCMC và portal nội bộ, có giai đoạn chạy song song."
       },
       {
         "when": "2018 – 2023",
@@ -205,7 +209,7 @@
   },
   "contact": {
     "title": "Đang tìm fullstack developer?",
-    "lead": "Mình đang tìm vị trí fullstack hoặc frontend. Liên hệ qua email là tiện nhất.",
+    "lead": "Tôi đang tìm vị trí fullstack hoặc frontend. Liên hệ qua email là tiện nhất.",
     "copy": "Copy",
     "copied": "Đã copy",
     "copyFailed": "Không copy được",
