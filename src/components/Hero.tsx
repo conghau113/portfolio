@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
-import { motion, useScroll, useTransform } from 'motion/react';
 import { useLenis } from './SmoothScroll';
 
 const LiquidInk = dynamic(() => import('./LiquidInk'), { ssr: false });
@@ -31,11 +30,6 @@ export default function Hero({ t }: { t: HeroText }) {
     return () => (window.cancelIdleCallback ?? clearTimeout)(id as number);
   }, []);
 
-  // parallax: the name drifts up and the photo sinks a little as the hero scrolls away
-  const { scrollY } = useScroll();
-  const nameY = useTransform(scrollY, (v) => Math.min(v, 1200) * -0.16);
-  const mediaY = useTransform(scrollY, (v) => Math.min(v, 1200) * 0.1);
-
   const jump = (id: string) => (e: React.MouseEvent) => {
     const el = document.getElementById(id);
     if (!el || !lenis) return;
@@ -46,17 +40,17 @@ export default function Hero({ t }: { t: HeroText }) {
   return (
     <section id="top" ref={section} className="hero" aria-labelledby="hero-name">
       <div className="hero-in wrap">
-        <p className="status" style={{ ['--i' as string]: 0 }}>
+        <p className="status" data-ink-text style={{ ['--i' as string]: 0 }}>
           <i aria-hidden="true" />
           {t.status}
         </p>
 
-        <motion.h1 id="hero-name" className="hero-name display" style={{ y: nameY }}>
+        <h1 id="hero-name" className="hero-name display" data-ink-text>
           <span className="ln"><span style={{ ['--i' as string]: 1 }}>{t.first}</span></span>
           <span className="ln"><span style={{ ['--i' as string]: 2 }}>{t.last}</span></span>
-        </motion.h1>
+        </h1>
 
-        <div className="hero-copy">
+        <div className="hero-copy" data-ink-text>
           <p className="role" style={{ ['--i' as string]: 4 }}>
             <strong>{t.role}</strong>
             <span>{t.stack}</span>
@@ -69,7 +63,7 @@ export default function Hero({ t }: { t: HeroText }) {
         </div>
       </div>
 
-      <motion.div className="hero-media" style={{ y: mediaY }}>
+      <div className="hero-media">
         <div ref={box} className="pbox">
           <Image
             src="/portrait-cut.webp"
@@ -79,9 +73,11 @@ export default function Hero({ t }: { t: HeroText }) {
             sizes="(max-width: 760px) 80vw, 46vw"
           />
         </div>
-        {ink && <LiquidInk box={box} src="/portrait-cut-sm.webp" />}
         <span className="hint" aria-hidden="true"><i />{t.hint}</span>
-      </motion.div>
+      </div>
+
+      {/* the ink covers the whole hero: photo turns to halftone, text turns lime */}
+      {ink && <LiquidInk area={section} box={box} src="/portrait-cut-sm.webp" />}
     </section>
   );
 }

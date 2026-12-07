@@ -4,17 +4,21 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
 /*
-  Hero ink. The pointer drags a drop of moss-green ink with some inertia; the ink
-  smears, drifts and fades like dye in water. Inside the ink the portrait shows
-  as a lime halftone. The photo itself is never warped: the DOM <Image> beneath
-  stays exactly as it is, this canvas only paints the ink layer on top.
+  Hero ink. The pointer drags a drop of moss-green ink across the whole hero, with
+  some inertia; the ink smears, drifts and fades like dye in water. Inside the ink:
+    - the portrait shows as a lime halftone (the photo itself is never warped:
+      the DOM <Image> beneath stays as it is),
+    - any text marked [data-ink-text] shows in solid lime, so the name and copy
+      stay readable through the ink instead of disappearing under it.
+  The text is copied into a texture word by word from the live DOM (same font,
+  same positions), rebuilt on resize and after the intro animation settles.
 
   Two passes per frame:
     1. trail: ping-pong render targets. prev * decay, advected by a little noise,
        lightly blurred, plus a soft capsule splat from the last pointer position
        to the current one.
     2. ink: threshold the trail with a noisy edge (the liquid outline), fill it
-       with a halftone of the portrait, add a thin lime rim.
+       with the halftone and the lime text, add a thin lime rim.
   The loop sleeps when the ink has faded or the hero is off screen.
 */
 
@@ -58,7 +62,7 @@ void main(){
 const INK = /* glsl */ `
 precision highp float;
 varying vec2 vUv;
-uniform sampler2D uTrail, uImg;
+uniform sampler2D uTrail, uImg, uText;
 uniform vec4 uRect;      // portrait box in canvas uv: x, y, w, h (y up)
 uniform vec2 uRes;       // canvas size in device px
 uniform float uTime, uCell, uReady;
@@ -87,23 +91,66 @@ void main(){
   vec3 lime = vec3(0.824,1.0,0.0);
   float depth = 0.8 + 0.2*smoothstep(0.32, 0.6, e);             // darker meniscus at the edge
   vec3 col = mix(moss*depth, lime, dotv*(0.35 + 0.65*s.a));
+  float txt = texture2D(uText, vUv).a;                            // page text turns lime inside the ink
+  col = mix(col, lime, txt);
   gl_FragColor = vec4(col*fill + lime*rim, fill + rim);
 }`;
 
 type Props = {
-  /** the portrait box the ink is laid over */
+  /** the element the ink covers (the hero section); text inside marked [data-ink-text] is redrawn in lime */
+  area: React.RefObject<HTMLElement | null>;
+  /** the portrait box, for the halftone */
   box: React.RefObject<HTMLElement | null>;
   src: string;
-  /** extra room around the box, in css px, so the ink can spill past the photo */
-  pad?: number;
 };
 
-export default function LiquidInk({ box, src, pad = 140 }: Props) {
+const STRETCH: [number, CanvasFontStretch][] = [
+  [62.5, 'ultra-condensed'], [75, 'extra-condensed'], [87.5, 'condensed'], [93.75, 'semi-condensed'], [100, 'normal'],
+  [112.5, 'semi-expanded'], [125, 'expanded'], [150, 'extra-expanded'], [200, 'ultra-expanded'],
+];
+const stretchKeyword = (v: string): CanvasFontStretch => {
+  const n = v.endsWith('%') ? parseFloat(v) : 100;
+  return STRETCH.reduce((a, b) => (Math.abs(b[0] - n) < Math.abs(a[0] - n) ? b : a))[1];
+};
+
+/** Copies the text of every [data-ink-text] element into a 2D canvas, word by word, at its on-screen position. */
+function paintText(ctx: CanvasRenderingContext2D, area: HTMLElement, dpr: number) {
+  const a = area.getBoundingClientRect();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#fff';
+  ctx.textBaseline = 'alphabetic';
+  const range = document.createRange();
+  area.querySelectorAll<HTMLElement>('[data-ink-text]').forEach((el) => {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const parent = node.parentElement;
+      if (!parent || parent.closest('[aria-hidden="true"], .sr-only')) continue;
+      const cs = getComputedStyle(parent);
+      ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      ctx.fontStretch = stretchKeyword(cs.fontStretch);
+      ctx.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing;
+      const text = node.textContent ?? '';
+      const re = /\S+/g;
+      for (let m = re.exec(text); m; m = re.exec(text)) {
+        range.setStart(node, m.index);
+        range.setEnd(node, m.index + m[0].length);
+        const r = range.getBoundingClientRect();
+        if (!r.width) continue;
+        const asc = ctx.measureText(m[0]).fontBoundingBoxAscent;
+        ctx.fillText(m[0], r.left - a.left, r.top - a.top + asc);
+      }
+    }
+  });
+}
+
+export default function LiquidInk({ area, box, src }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const el = box.current, cv = canvas.current;
-    if (!el || !cv) return;
+    const host = area.current, el = box.current, cv = canvas.current;
+    if (!host || !el || !cv) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     let renderer: THREE.WebGLRenderer;
@@ -120,6 +167,13 @@ export default function LiquidInk({ box, src, pad = 140 }: Props) {
     let rtA = new THREE.WebGLRenderTarget(4, 4, rtOpts);
     let rtB = new THREE.WebGLRenderTarget(4, 4, rtOpts);
 
+    const textCanvas = document.createElement('canvas');
+    const textCtx = textCanvas.getContext('2d')!;
+    const textTex = new THREE.CanvasTexture(textCanvas);
+    textTex.colorSpace = THREE.NoColorSpace;
+    textTex.minFilter = THREE.LinearFilter;
+    textTex.generateMipmaps = false;
+
     const trailMat = new THREE.ShaderMaterial({
       vertexShader: VERT, fragmentShader: TRAIL,
       uniforms: {
@@ -131,7 +185,7 @@ export default function LiquidInk({ box, src, pad = 140 }: Props) {
     const inkMat = new THREE.ShaderMaterial({
       vertexShader: VERT, fragmentShader: INK, blending: THREE.NoBlending, depthTest: false,
       uniforms: {
-        uTrail: { value: rtB.texture }, uImg: { value: null as THREE.Texture | null },
+        uTrail: { value: rtB.texture }, uImg: { value: null as THREE.Texture | null }, uText: { value: textTex },
         uRect: { value: new THREE.Vector4() }, uRes: { value: new THREE.Vector2() },
         uTime: { value: 0 }, uCell: { value: 6 * dpr }, uReady: { value: 0 },
       },
@@ -148,35 +202,39 @@ export default function LiquidInk({ box, src, pad = 140 }: Props) {
 
     // ---- layout -------------------------------------------------------------
     let W = 1, H = 1;
+    const placePortrait = () => {
+      const a = host.getBoundingClientRect(), b = el.getBoundingClientRect();
+      inkMat.uniforms.uRect.value.set((b.left - a.left) / W, 1 - (b.bottom - a.top) / H, b.width / W, b.height / H);
+    };
+    const repaintText = () => {
+      textCanvas.width = Math.round(W * dpr); textCanvas.height = Math.round(H * dpr);
+      paintText(textCtx, host, dpr);
+      textTex.needsUpdate = true;
+      wake();
+    };
     const layout = () => {
-      const bw = el.offsetWidth, bh = el.offsetHeight;
-      W = bw + pad * 2; H = bh + pad * 2;
-      cv.style.width = `${W}px`; cv.style.height = `${H}px`;
-      cv.style.left = `${el.offsetLeft - pad}px`; cv.style.top = `${el.offsetTop - pad}px`;
+      W = host.clientWidth; H = host.clientHeight;
       renderer.setSize(W, H, false);
       const sw = Math.max(2, Math.round(W / 2)), sh = Math.max(2, Math.round(H / 2));
       rtA.setSize(sw, sh); rtB.setSize(sw, sh);
       renderer.setRenderTarget(rtA); renderer.clear(); renderer.setRenderTarget(rtB); renderer.clear(); renderer.setRenderTarget(null);
       trailMat.uniforms.uAspect.value.set(W / H, 1);
       trailMat.uniforms.uTexel.value.set(1 / sw, 1 / sh);
-      trailMat.uniforms.uR.value = Math.max(70, Math.min(150, bw * 0.2)) / H;
+      trailMat.uniforms.uR.value = Math.max(70, Math.min(150, el.offsetWidth * 0.2)) / H;
       inkMat.uniforms.uRes.value.set(W * dpr, H * dpr);
-      inkMat.uniforms.uRect.value.set(pad / W, pad / H, bw / W, bh / H);
-      wake();
+      placePortrait();
+      repaintText();
     };
 
     // ---- pointer --------------------------------------------------------------
     const target = { x: -1, y: -1 };
     const pos = { x: -1, y: -1 };
     let inside = false, lastInput = 0, intro = true;
-    const toUv = (cx: number, cy: number) => {
-      const r = cv.getBoundingClientRect();
-      return { x: (cx - r.left) / r.width, y: 1 - (cy - r.top) / r.height };
-    };
     const onMove = (e: PointerEvent) => {
-      const p = toUv(e.clientX, e.clientY);
+      const r = host.getBoundingClientRect();
+      const p = { x: (e.clientX - r.left) / r.width, y: 1 - (e.clientY - r.top) / r.height };
       const was = inside;
-      inside = p.x > 0.02 && p.x < 0.98 && p.y > 0.02 && p.y < 0.98;
+      inside = p.x >= 0 && p.x <= 1 && p.y >= 0 && p.y <= 1;
       if (!inside) return;
       intro = false;
       target.x = p.x; target.y = p.y;
@@ -192,7 +250,7 @@ export default function LiquidInk({ box, src, pad = 140 }: Props) {
     // ---- loop ---------------------------------------------------------------
     let raf = 0, visible = true, last = performance.now(), t0 = last;
     const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) wake(); }, { threshold: 0 });
-    io.observe(el);
+    io.observe(host);
 
     function wake() { if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(step); } }
 
@@ -201,13 +259,16 @@ export default function LiquidInk({ box, src, pad = 140 }: Props) {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       const t = (now - t0) / 1000;
+      placePortrait();                                                    // follows the photo's intro and any layout shift
+      const rect = inkMat.uniforms.uRect.value as THREE.Vector4;
 
-      // a short scripted swipe on load shows that the photo reacts
+      // a short scripted swipe across the face on load shows that the hero reacts
       if (intro) {
         const k = (t - 0.9) / 1.6;
         if (k > 0 && k < 1) {
-          const a = k * Math.PI * 1.15 - 0.3;
-          target.x = 0.5 + Math.cos(a) * 0.16; target.y = 0.7 - k * 0.12 + Math.sin(a * 2) * 0.03;
+          const ang = k * Math.PI * 1.15 - 0.3;
+          target.x = rect.x + rect.z * (0.5 + Math.cos(ang) * 0.32);
+          target.y = rect.y + rect.w * (0.8 - k * 0.1 + Math.sin(ang * 2) * 0.03);
           if (pos.x < 0) { pos.x = target.x; pos.y = target.y; }
           lastInput = now;
         } else if (k >= 1) intro = false;
@@ -238,22 +299,26 @@ export default function LiquidInk({ box, src, pad = 140 }: Props) {
       else if (idle) { renderer.setRenderTarget(rtA); renderer.clear(); renderer.setRenderTarget(null); renderer.clear(); }
     }
 
-    const ro = new ResizeObserver(layout);
-    ro.observe(el);
+    let rto = 0;
+    const ro = new ResizeObserver(() => { clearTimeout(rto); rto = window.setTimeout(layout, 120); });
+    ro.observe(host);
     layout();
-    cv.dataset.on = '';
+    // the name rises in with a CSS animation and the web font may swap in late: copy the text again once both settle
+    document.fonts.ready.then(repaintText);
+    const settle = window.setTimeout(() => document.fonts.ready.then(repaintText), 1700);
 
     return () => {
       cancelAnimationFrame(raf);
+      clearTimeout(rto); clearTimeout(settle);
       ro.disconnect(); io.disconnect();
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onMove);
       document.removeEventListener('pointerout', onOut);
-      rtA.dispose(); rtB.dispose(); trailMat.dispose(); inkMat.dispose(); quad.dispose();
+      rtA.dispose(); rtB.dispose(); trailMat.dispose(); inkMat.dispose(); quad.dispose(); textTex.dispose();
       (inkMat.uniforms.uImg.value as THREE.Texture | null)?.dispose();
       renderer.dispose();
     };
-  }, [box, src, pad]);
+  }, [area, box, src]);
 
   return <canvas ref={canvas} className="ink" aria-hidden="true" />;
 }
