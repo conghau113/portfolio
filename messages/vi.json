@@ -224,13 +224,13 @@
           "RESTful APIs",
           "Redis",
           "WebSocket (Socket.IO)",
-          "Firebase Cloud Messaging"
+          "Firebase Cloud Messaging",
+          "Type-safe contracts (Zod)"
         ],
         "more": [
           "BullMQ",
           "SSE",
-          "Python/FastAPI",
-          "Type-safe contracts (Zod)"
+          "Python/FastAPI"
         ]
       },
       {
@@ -288,13 +288,12 @@
           "Code splitting",
           "Lazy loading",
           "Memoization",
-          "Bundle optimization"
-        ],
-        "more": [
+          "Bundle optimization",
           "Lighthouse / Core Web Vitals",
           "Chrome DevTools Performance",
           "Next.js metadata & sitemap"
-        ]
+        ],
+        "more": []
       },
       {
         "k": "AI & LLM",
