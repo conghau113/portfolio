@@ -6,9 +6,9 @@ import { routing } from '@/i18n/routing';
 import '@fontsource-variable/mona-sans/standard.css';
 import '../globals.css';
 import '../site.css';
+import { SITE_URL } from '@/lib/site';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
-  ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');
+const siteUrl = SITE_URL;
 
 type Props = { children: React.ReactNode; params: Promise<{ locale: string }> };
 
