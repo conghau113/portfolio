@@ -122,7 +122,10 @@ function paintText(ctx: CanvasRenderingContext2D, area: HTMLElement, dpr: number
   ctx.fillStyle = '#fff';
   ctx.textBaseline = 'alphabetic';
   const range = document.createRange();
-  area.querySelectorAll<HTMLElement>('[data-ink-text]').forEach((el) => {
+  document.querySelectorAll<HTMLElement>('[data-ink-text]').forEach((el) => {
+    if (el.closest('[data-hide]')) return;
+    const er = el.getBoundingClientRect();
+    if (er.bottom < a.top || er.top > a.bottom) return;
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const parent = node.parentElement;
@@ -131,11 +134,12 @@ function paintText(ctx: CanvasRenderingContext2D, area: HTMLElement, dpr: number
       ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
       ctx.fontStretch = stretchKeyword(cs.fontStretch);
       ctx.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing;
-      const text = node.textContent ?? '';
+      const raw = node.textContent ?? '';
+      const text = cs.textTransform === 'uppercase' ? raw.toLocaleUpperCase() : cs.textTransform === 'lowercase' ? raw.toLocaleLowerCase() : raw;
       const re = /\S+/g;
       for (let m = re.exec(text); m; m = re.exec(text)) {
-        range.setStart(node, m.index);
-        range.setEnd(node, m.index + m[0].length);
+        range.setStart(node, Math.min(m.index, raw.length));
+        range.setEnd(node, Math.min(m.index + m[0].length, raw.length));
         const r = range.getBoundingClientRect();
         if (!r.width) continue;
         const asc = ctx.measureText(m[0]).fontBoundingBoxAscent;
@@ -306,10 +310,15 @@ export default function LiquidInk({ area, box, src }: Props) {
     // the name rises in with a CSS animation and the web font may swap in late: copy the text again once both settle
     document.fonts.ready.then(repaintText);
     const settle = window.setTimeout(() => document.fonts.ready.then(repaintText), 1700);
+    // the wordmark is fixed while the hero scrolls, and hides past 120px: re-copy the text once scrolling pauses near the top
+    let sto = 0;
+    const onScroll = () => { clearTimeout(sto); if (window.scrollY < 400) sto = window.setTimeout(repaintText, 90); };
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     return () => {
       cancelAnimationFrame(raf);
-      clearTimeout(rto); clearTimeout(settle);
+      clearTimeout(rto); clearTimeout(settle); clearTimeout(sto);
+      window.removeEventListener('scroll', onScroll);
       ro.disconnect(); io.disconnect();
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onMove);

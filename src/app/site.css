@@ -1,16 +1,19 @@
 /* ---------- nav ---------- */
 .nav {
   position: fixed; inset: 0 0 auto; z-index: 50; height: 84px;
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; align-items: center; justify-content: flex-end;
   padding: 0 max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));
   pointer-events: none;
 }
 .nav > * { pointer-events: auto; }
-.wordmark { display: grid; line-height: .9; color: var(--color-ink); transition: opacity .5s var(--ease), color .5s var(--ease); }
+.wordmark {
+  position: fixed; z-index: 3; top: 0; left: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); height: 84px;
+  display: grid; align-content: center; line-height: .9; color: var(--color-ink); transition: opacity .5s var(--ease), color .5s var(--ease);
+}
+.wordmark[data-open] { z-index: 55; color: var(--color-paper); }
 .wordmark span { font-size: 13px; font-weight: 500; font-stretch: 112%; letter-spacing: .02em; text-transform: uppercase; }
 .wordmark strong { font-size: 30px; font-weight: 850; font-stretch: 125%; letter-spacing: -.03em; }
 .wordmark[data-hide] { opacity: 0; pointer-events: none; }
-.nav[data-open] .wordmark { color: var(--color-paper); }
 .nav-r { display: flex; align-items: center; gap: 8px; }
 .pill {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -123,7 +126,7 @@
 .row-b { overflow: hidden; }
 html:not(.js) .row-b { height: auto !important; opacity: 1 !important; }
 .row-b-in { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 56px; padding: 16px 0 56px 76px; }
-.row-art { aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: var(--color-moss-2); box-shadow: 0 0 0 1px rgba(244, 244, 237, .22); }
+.row-art { aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: var(--color-moss-2); }
 .row-art svg, .peek-card svg, .feat-art svg { display: block; width: 100%; height: 100%; }
 .lede { font-size: 23px; line-height: 1.4; font-weight: 500; max-width: 40ch; }
 .row-cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; margin-top: 36px; }
@@ -232,7 +235,7 @@ html:not(.js) .row-b { height: auto !important; opacity: 1 !important; }
 }
 @media (max-width: 860px) {
   .hide-sm { display: none; }
-  .nav { height: 72px; }
+  .nav, .wordmark { height: 72px; }
   .wordmark strong { font-size: 24px; }
   .hero { min-height: 0; padding-top: 104px; }
   .hero-name { font-size: 15.4vw; margin-top: 16px; }

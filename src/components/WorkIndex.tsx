@@ -34,6 +34,13 @@ export default function WorkIndex({ t, items }: { t: WorkText; items: WorkItem[]
   const vx = useVelocity(x);
   const rotate = useTransform(vx, [-1600, 1600], [-9, 9], { clamp: true });
   const onMove = (e: React.PointerEvent) => { mx.set(e.clientX); my.set(e.clientY); };
+  // pointerenter also fires when the page scrolls a row under a still cursor; take the position from it,
+  // and when the card is not showing yet, put it there at once instead of springing in from the last spot
+  const onEnter = (id: string) => (e: React.PointerEvent) => {
+    mx.set(e.clientX); my.set(e.clientY);
+    if (!hover) { x.jump(e.clientX); y.jump(e.clientY); }
+    setHover(id);
+  };
   const shown = fine && hover && hover !== open ? items.find((i) => i.id === hover) : undefined;
 
   return (
@@ -61,7 +68,7 @@ export default function WorkIndex({ t, items }: { t: WorkText; items: WorkItem[]
                     aria-expanded={isOpen}
                     aria-controls={`p-${p.id}`}
                     onClick={() => setOpen(isOpen ? null : p.id)}
-                    onPointerEnter={() => setHover(p.id)}
+                    onPointerEnter={onEnter(p.id)}
                   >
                     <span className="c-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                     <span className="c-t">

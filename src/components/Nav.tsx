@@ -62,11 +62,20 @@ export default function Nav({ t, other, email }: { t: NavText; other: 'en' | 'vi
   return (
     <>
       <a className="skip" href="#main">{t.skip}</a>
+      {/* outside the header on purpose: it sits under the hero ink (which redraws it in lime), the buttons sit above */}
+      <a
+        href="#top"
+        className="wordmark"
+        aria-label={t.home}
+        data-ink-text
+        data-open={open || undefined}
+        data-hide={!onHero && !open ? '' : undefined}
+        onClick={go('top')}
+      >
+        <span>Nguyễn Công</span>
+        <strong>Hậu</strong>
+      </a>
       <header className="nav" data-open={open || undefined}>
-        <a href="#top" className="wordmark" aria-label={t.home} data-hide={!onHero && !open ? '' : undefined} onClick={go('top')}>
-          <span>Nguyễn Công</span>
-          <strong>Hậu</strong>
-        </a>
         <div className="nav-r">
           <Link className="pill pill-paper" href="/" locale={other} hrefLang={other} aria-label={t.switchAria}>
             {t.switchLabel}

@@ -30,7 +30,16 @@
 }
 
 * { min-width: 0; }
-html { scroll-padding-top: 88px; }
+html { scroll-padding-top: 88px; background: var(--color-paper); }
+
+/* a thin page scrollbar: 6px in Chromium/Safari, "thin" in Firefox (Chromium ignores ::-webkit-scrollbar once scrollbar-width is set, hence the @supports) */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(83, 84, 80, .55); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-moss-3); }
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-width: thin; scrollbar-color: rgba(83, 84, 80, .55) transparent; }
+}
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
