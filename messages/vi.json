@@ -107,15 +107,15 @@
   "featured": {
     "label": "Dự án nổi bật",
     "title": "Invoice Intelligence Platform",
-    "lead": "Gọi LLM chỉ mất vài dòng code. Phần lớn dự án này là phần xung quanh: hàng đợi tự phục hồi khi lỗi, schema chặn output sai, dữ liệu không lẫn giữa các tenant, và bộ test để đo kết quả.",
+    "lead": "Gọi LLM chỉ mất vài dòng code. Phần lớn dự án này là phần xung quanh: queue tự phục hồi khi lỗi, schema chặn output sai, dữ liệu không lẫn giữa các tenant, và bộ test để đo kết quả.",
     "steps": [
       {
         "h": "Tải lên",
         "p": "XML, PDF hoặc ảnh; mỗi tài liệu thuộc một tenant, cô lập bằng PostgreSQL RLS."
       },
       {
-        "h": "Hàng đợi",
-        "p": "Tác vụ chạy bất đồng bộ trên BullMQ, tự thử lại có backoff khi lỗi tạm thời."
+        "h": "Queue",
+        "p": "Job chạy bất đồng bộ trên BullMQ, tự retry có backoff khi gặp lỗi tạm thời."
       },
       {
         "h": "Trích xuất",
@@ -164,7 +164,7 @@
       },
       {
         "h": "API và dữ liệu",
-        "p": "NestJS và PostgreSQL cho chính các tính năng tôi làm: phân quyền theo vai trò, cache và hàng đợi với Redis, tách dữ liệu tenant bằng Row-Level Security.",
+        "p": "NestJS và PostgreSQL cho chính các tính năng tôi làm: phân quyền theo vai trò, cache và queue với Redis, tách dữ liệu tenant bằng Row-Level Security.",
         "used": "MyVSP · EVN HCMC · Invoice platform"
       },
       {
@@ -179,27 +179,41 @@
     },
     "groups": [
       {
-        "k": "Frontend",
+        "k": "Languages",
         "main": [
-          "React",
-          "Next.js",
           "TypeScript",
-          "TanStack Query",
-          "Zustand",
-          "Ant Design",
-          "Vite",
-          "Storybook",
-          "i18n"
+          "JavaScript (ES6+)",
+          "SQL",
+          "HTML5",
+          "CSS3/SCSS"
         ],
         "more": [
+          "Python"
+        ]
+      },
+      {
+        "k": "Frontend",
+        "main": [
+          "React 18/19",
+          "Next.js (App Router, SSR/CSR)",
+          "Vite",
           "Tailwind CSS",
+          "TanStack Query",
+          "Zustand",
           "Redux Toolkit",
-          "React Hook Form",
+          "React Hook Form + Zod",
+          "Ant Design",
           "shadcn/ui",
-          "Motion",
+          "Storybook",
+          "i18n",
+          "Responsive UI from Figma",
+          "Motion (Framer Motion)",
           "GSAP",
-          "three.js",
-          "Micro-frontend"
+          "D3",
+          "Vietmap"
+        ],
+        "more": [
+          "three.js"
         ]
       },
       {
@@ -207,89 +221,129 @@
         "main": [
           "NestJS",
           "Node.js",
-          "REST API",
+          "RESTful APIs",
           "Redis",
+          "WebSocket (Socket.IO)",
           "Firebase Cloud Messaging"
         ],
         "more": [
           "BullMQ",
-          "Socket.IO",
           "SSE",
-          "FastAPI",
-          "Zod contracts"
+          "Python/FastAPI",
+          "Type-safe contracts (Zod)"
         ]
       },
       {
         "k": "Database",
         "main": [
           "PostgreSQL",
+          "Schema design · indexing · transactions",
           "TypeORM",
-          "Prisma"
+          "Prisma",
+          "MongoDB",
+          "Metabase"
         ],
         "more": [
-          "Drizzle",
           "Row-Level Security",
-          "pgvector",
-          "MongoDB"
+          "Drizzle ORM",
+          "pgvector"
         ]
       },
       {
-        "k": "Xác thực & bảo mật",
+        "k": "Architecture",
+        "main": [
+          "Multi-tenant data isolation",
+          "Modular NestJS",
+          "Caching"
+        ],
+        "more": [
+          "BFF pattern",
+          "Contract-first APIs",
+          "Idempotent jobs",
+          "Retries with backoff",
+          "Rate limiting",
+          "Circuit breaker",
+          "ADRs",
+          "Micro-frontend"
+        ]
+      },
+      {
+        "k": "Auth & Security",
         "main": [
           "Keycloak SSO",
           "OAuth2/OIDC",
+          "JWT",
           "RBAC",
-          "SonarQube"
+          "SonarQube/SonarCloud"
         ],
         "more": [
-          "JWT",
           "Gitleaks",
           "CodeQL",
           "Prompt-injection testing"
         ]
       },
       {
-        "k": "AI & LLM",
-        "main": [],
+        "k": "Performance & SEO",
+        "main": [
+          "Code splitting",
+          "Lazy loading",
+          "Memoization",
+          "Bundle optimization"
+        ],
         "more": [
-          "Structured output",
-          "Vision extraction",
+          "Lighthouse / Core Web Vitals",
+          "Chrome DevTools Performance",
+          "Next.js metadata & sitemap"
+        ]
+      },
+      {
+        "k": "AI & LLM",
+        "main": [
+          "Claude Code (rules, hooks, subagents, skills)",
+          "Cursor",
+          "AI-assisted planning, testing & debugging"
+        ],
+        "more": [
+          "LLM structured output",
+          "Vision data extraction",
           "RAG (hybrid search)",
           "Embeddings",
-          "LLM evaluation"
+          "Prompt engineering",
+          "LLM evaluation in CI"
         ]
       },
       {
         "k": "Testing",
         "main": [
-          "Vitest"
-        ],
-        "more": [
+          "Unit · integration · E2E",
+          "Vitest",
           "Jest",
           "React Testing Library",
-          "Playwright",
-          "Testcontainers",
+          "Playwright"
+        ],
+        "more": [
           "Supertest",
-          "k6"
+          "Testcontainers",
+          "k6 load testing"
         ]
       },
       {
-        "k": "DevOps & quy trình",
+        "k": "DevOps & Ways of Working",
         "main": [
           "Docker",
-          "GitLab CI",
+          "GitLab CI/CD",
           "Jenkins",
           "AWS S3",
-          "Git",
-          "Scrum"
+          "Git/GitFlow",
+          "Agile/Scrum",
+          "Code review",
+          "Mentoring"
         ],
         "more": [
           "GitHub Actions",
           "pnpm monorepo",
           "Turborepo",
-          "Linux",
-          "Claude Code",
-          "Cursor"
+          "Linux"
         ]
       }
     ]

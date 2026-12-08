@@ -28,7 +28,7 @@ Next.js 16 App Router (`src/proxy.ts`, not middleware), React 19, TypeScript str
 ## Content model
 
 - A project = one entry in `src/content/projects.json` + `projects.<id>` in BOTH message files (`title`, `field`, `role`, `lede`, `bullets`).
-- The work index is generated from that list (order = page order). The project with `featured: true` and a `repo` also gets the case-study section (`featured` in messages). Experience rows live in `experience.items`. Skills live in `skills` (messages): only mark a tool as `main` if a client project in the CV used it.
+- The work index is generated from that list (order = page order). The project with `featured: true` and a `repo` also gets the case-study section (`featured` in messages). Experience rows live in `experience.items`. Skills live in `skills` (messages): only mark a tool as `main` if a client project used it (per the CV or the user). Group names stay in English in both languages; keep tech terms (queue, cache, retry, job) in English in Vietnamese copy.
 - To add or refresh a project, use the skills: `/add-project <folder or description>` and `/sync-project <id> [folder]`. Local source folders are recorded in `.claude/sources.local.json` (gitignored; see `.claude/sources.example.json`).
 
 ## Non-negotiables
