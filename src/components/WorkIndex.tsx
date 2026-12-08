@@ -34,6 +34,7 @@ export default function WorkIndex({ t, items }: { t: WorkText; items: WorkItem[]
   const vx = useVelocity(x);
   const rotate = useTransform(vx, [-1600, 1600], [-9, 9], { clamp: true });
   const onMove = (e: React.PointerEvent) => { mx.set(e.clientX); my.set(e.clientY); };
+  // the card belongs to the row header only: leaving a header (into an open row's details, say) hides it.
   // pointerenter also fires when the page scrolls a row under a still cursor; take the position from it,
   // and when the card is not showing yet, put it there at once instead of springing in from the last spot
   const onEnter = (id: string) => (e: React.PointerEvent) => {
@@ -69,6 +70,7 @@ export default function WorkIndex({ t, items }: { t: WorkText; items: WorkItem[]
                     aria-controls={`p-${p.id}`}
                     onClick={() => setOpen(isOpen ? null : p.id)}
                     onPointerEnter={onEnter(p.id)}
+                    onPointerLeave={() => setHover((h) => (h === p.id ? null : h))}
                   >
                     <span className="c-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                     <span className="c-t">
