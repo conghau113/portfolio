@@ -39,7 +39,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <main id="main">
         <Hero t={m.hero} />
         <WorkIndex t={m.work} items={items} />
-        {feat?.repo && <Featured t={m.featured} repo={feat.repo} art={VISUALS[feat.visual ?? 'generic']} />}
+        {feat?.repo && <Featured t={m.featured} repo={feat.repo} />}
         <Skills t={m.skills} />
         <About t={m.about} />
         <Experience t={m.experience} />

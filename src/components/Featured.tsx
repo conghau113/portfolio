@@ -1,16 +1,17 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { EASE, reveal } from '@/lib/ease';
+import { reveal } from '@/lib/ease';
+import ArchFlow, { type ArchText } from './ArchFlow';
 
 export type FeaturedText = {
-  label: string; title: string; lead: string;
-  steps: { h: string; p: string }[];
+  label: string; title: string; lead: string; problem: string;
+  arch: ArchText;
   stats: { v: string; l: string; n: string }[];
-  stack: string; repo: string; status: string; note: string;
+  stack: string; repo: string; docs: string; status: string; note: string;
 };
 
-export default function Featured({ t, repo, art }: { t: FeaturedText; repo: string; art: string }) {
+export default function Featured({ t, repo }: { t: FeaturedText; repo: string }) {
   return (
     <section id="featured" className="feat" aria-labelledby="feat-title">
       <div className="wrap">
@@ -18,38 +19,16 @@ export default function Featured({ t, repo, art }: { t: FeaturedText; repo: stri
           <div>
             <motion.p className="label" {...reveal()}>{t.label}</motion.p>
             <motion.h2 id="feat-title" className="display feat-title" {...reveal(0.05)}>{t.title}</motion.h2>
-            <motion.p className="feat-lead" {...reveal(0.1)}>{t.lead}</motion.p>
           </div>
-          <motion.div
-            className="feat-art"
-            aria-hidden="true"
-            data-reveal=""
-            initial={{ opacity: 0, rotate: 0, y: 60 }}
-            whileInView={{ opacity: 1, rotate: -3, y: 0 }}
-            viewport={{ once: true, margin: '0px 0px -15% 0px' }}
-            transition={{ duration: 1.1, ease: EASE }}
-            dangerouslySetInnerHTML={{ __html: art }}
-          />
+          <div className="feat-copy">
+            <motion.p className="feat-problem" {...reveal(0.1)}>{t.problem}</motion.p>
+            <motion.p className="feat-lead" {...reveal(0.15)}>{t.lead}</motion.p>
+          </div>
         </div>
 
-        <ol className="flow">
-          <motion.span
-            className="flow-line"
-            aria-hidden="true"
-            data-reveal=""
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, margin: '0px 0px -20% 0px' }}
-            transition={{ duration: 1.4, ease: EASE }}
-          />
-          {t.steps.map((s, i) => (
-            <motion.li key={s.h} {...reveal(0.15 + i * 0.12, 20)}>
-              <span className="flow-n" aria-hidden="true">{i + 1}</span>
-              <h3>{s.h}</h3>
-              <p>{s.p}</p>
-            </motion.li>
-          ))}
-        </ol>
+        <motion.div {...reveal(0.1, 48)}>
+          <ArchFlow t={t.arch} />
+        </motion.div>
 
         <dl className="stats">
           {t.stats.map((s, i) => (
@@ -65,9 +44,14 @@ export default function Featured({ t, repo, art }: { t: FeaturedText; repo: stri
         <motion.p className="stats-note" {...reveal()}>{t.note}</motion.p>
 
         <motion.div className="feat-foot" {...reveal()}>
-          <p className="feat-stack">{t.stack}</p>
-          <p className="muted">{t.status}</p>
-          <a className="btn btn-dark" href={repo} target="_blank" rel="noreferrer">{t.repo} ↗</a>
+          <div>
+            <p className="feat-stack">{t.stack}</p>
+            <p className="muted">{t.status}</p>
+          </div>
+          <div className="feat-links">
+            <a className="btn btn-line" href={`${repo}/blob/main/docs/architecture/ARCHITECTURE.md`} target="_blank" rel="noreferrer">{t.docs} ↗</a>
+            <a className="btn btn-dark" href={repo} target="_blank" rel="noreferrer">{t.repo} ↗</a>
+          </div>
         </motion.div>
       </div>
     </section>

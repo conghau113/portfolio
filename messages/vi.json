@@ -107,29 +107,47 @@
   "featured": {
     "label": "Dự án nổi bật",
     "title": "Invoice Intelligence Platform",
-    "lead": "Gọi LLM chỉ mất vài dòng code. Phần lớn dự án này là phần xung quanh: queue tự phục hồi khi lỗi, schema chặn output sai, dữ liệu không lẫn giữa các tenant, và bộ test để đo kết quả.",
-    "steps": [
-      {
-        "h": "Tải lên",
-        "p": "XML, PDF hoặc ảnh; mỗi tài liệu thuộc một tenant, cô lập bằng PostgreSQL RLS."
-      },
-      {
-        "h": "Queue",
-        "p": "Job chạy bất đồng bộ trên BullMQ, tự retry có backoff khi gặp lỗi tạm thời."
-      },
-      {
-        "h": "Trích xuất",
-        "p": "XML đọc bằng parser. PDF và ảnh qua LLM theo JSON Schema, sai schema thì yêu cầu lại tối đa 2 lần."
-      },
-      {
-        "h": "Duyệt",
-        "p": "Rule nghiệp vụ cảnh báo sai lệch tổng tiền, VAT; người dùng xác nhận hoặc sửa từng trường."
-      },
-      {
-        "h": "Hỏi đáp",
-        "p": "Luồng riêng: chỉ hóa đơn đã duyệt được index, mọi câu trả lời phải trích dẫn nguồn."
-      }
-    ],
+    "problem": "Doanh nghiệp nhỏ ở Việt Nam nhận hóa đơn dưới dạng XML, PDF và ảnh chụp điện thoại, rồi có người ngồi gõ lại vào sổ sách.",
+    "lead": "Ứng dụng multi-tenant này biến từng hóa đơn thành dữ liệu đã kiểm tra: XML được parse chính xác, PDF và ảnh do vision LLM đọc theo schema và rule nghiệp vụ, rồi người dùng duyệt ngay cạnh bản gốc. Sau đó có thể đặt câu hỏi và nhận câu trả lời trích dẫn đúng hóa đơn.",
+    "arch": {
+      "flows": [
+        {
+          "name": "Tải lên → duyệt",
+          "steps": [
+            "Người dùng tải lên XML, PDF hoặc ảnh (tối đa 10 MB). Next.js BFF giữ session và stream file đi tiếp.",
+            "NestJS API nhận file kèm bearer token và Idempotency-Key, nên tải lại cũng không tạo thêm tài liệu thứ hai.",
+            "Token được xác minh với Keycloak, mỗi tenant là một Organization, và role phải có đúng permission.",
+            "Loại file được kiểm tra bằng magic bytes, file trùng bị phát hiện qua SHA-256, bản ghi được lưu dưới PostgreSQL Row-Level Security.",
+            "Job trích xuất vào BullMQ, người dùng thấy trạng thái “queued” ngay.",
+            "Worker nhận job. Mỗi tài liệu xử lý idempotent; lỗi tạm thời được retry với backoff và jitter.",
+            "FastAPI parse XML theo cách tất định. PDF và ảnh thì chuyển sang vision model.",
+            "Model phải trả lời theo JSON Schema; câu trả lời sai schema được yêu cầu lại tối đa 2 lần.",
+            "Worker kiểm tra lại dữ liệu bằng Zod và rule nghiệp vụ, rồi lưu với trạng thái “cần duyệt”.",
+            "Socket.IO qua Redis adapter cập nhật trình duyệt. Người dùng duyệt từng trường ngay cạnh bản gốc."
+          ]
+        },
+        {
+          "name": "Câu hỏi → câu trả lời có trích dẫn",
+          "steps": [
+            "Câu hỏi bằng tiếng Việt hoặc tiếng Anh đi qua cùng session đã đăng nhập.",
+            "Model chỉ thấy câu hỏi và phân loại: lookup, aggregate hay ngoài phạm vi. Ngoài phạm vi thì từ chối.",
+            "Lookup chạy pgvector và full-text search, gộp bằng RRF, trong phạm vi RLS của tenant. Aggregate chạy SQL cố định; LLM không bao giờ viết SQL.",
+            "Model chỉ trả lời từ các nguồn đã đánh số và trích dẫn dạng [n].",
+            "API đối chiếu từng trích dẫn với các chunk đã truy xuất. Không có trích dẫn hợp lệ thì không trả lời.",
+            "Câu trả lời đã kiểm tra được stream về trình duyệt qua SSE, kèm link mở đúng hóa đơn được trích dẫn."
+          ]
+        }
+      ],
+      "step": "Bước",
+      "of": "trên",
+      "play": "Chạy",
+      "pause": "Tạm dừng",
+      "prev": "Bước trước",
+      "next": "Bước sau",
+      "live": "Socket.IO · SSE",
+      "diagram": "Kiến trúc: trình duyệt, Next.js BFF, Keycloak, NestJS API, PostgreSQL, Redis, worker, FastAPI AI service và LLM provider.",
+      "swipe": "Vuốt ngang để xem cả sơ đồ"
+    },
     "stats": [
       {
         "v": "93/100",
@@ -139,17 +157,23 @@
       {
         "v": "0/24",
         "l": "prompt injection lọt qua",
-        "n": "Trong 24 ca thử prompt injection giấu trong hóa đơn test, không ca nào làm đổi giá trị trích xuất."
+        "n": "Trong 24 câu injection giấu trong hóa đơn test, không câu nào làm đổi giá trị trích xuất."
+      },
+      {
+        "v": "0.87",
+        "l": "RAG hit@5",
+        "n": "Trên 45 lượt tra cứu (bộ 30 câu hỏi chuẩn, chạy 3 lần); citation precision 0.90."
       },
       {
         "v": "2,000+",
         "l": "test tự động",
-        "n": "Gồm cả test chéo tenant trên PostgreSQL thật."
+        "n": "Gồm cả test chéo tenant trên PostgreSQL thật trong CI."
       }
     ],
-    "stack": "Next.js · NestJS · FastAPI · PostgreSQL + pgvector · Redis/BullMQ · Keycloak",
+    "stack": "Next.js · NestJS · Drizzle · FastAPI · PostgreSQL + pgvector · Redis/BullMQ · Keycloak · OpenTelemetry",
     "repo": "Xem mã nguồn",
-    "status": "Đang chạy local. Chưa có bản demo công khai.",
+    "docs": "Tài liệu kiến trúc",
+    "status": "Đã xong M0–M7: trích xuất và duyệt, hỏi đáp có trích dẫn, rate limit, realtime, observability. Đang chạy local, chưa có demo công khai.",
     "note": "Số liệu từ bộ test và benchmark trong môi trường phát triển, không phải số liệu vận hành thực tế."
   },
   "skills": {

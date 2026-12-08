@@ -107,29 +107,47 @@
   "featured": {
     "label": "Featured project",
     "title": "Invoice Intelligence Platform",
-    "lead": "Calling an LLM takes a few lines. Most of this project is the work around it: queues that recover from failures, schemas that reject bad output, data that never crosses tenants, and test sets that measure the result.",
-    "steps": [
-      {
-        "h": "Upload",
-        "p": "XML, PDF or a photo; every document belongs to one tenant, isolated with PostgreSQL RLS."
-      },
-      {
-        "h": "Queue",
-        "p": "BullMQ jobs run asynchronously, with backoff retries on temporary errors."
-      },
-      {
-        "h": "Extract",
-        "p": "XML goes through a parser. PDFs and photos go to an LLM against a JSON Schema, re-asked up to twice if invalid."
-      },
-      {
-        "h": "Review",
-        "p": "Business rules flag totals and VAT; a person approves or fixes each field."
-      },
-      {
-        "h": "Ask",
-        "p": "A separate flow: only approved invoices are indexed, and every answer must cite them."
-      }
-    ],
+    "problem": "Small businesses in Vietnam receive invoices as e-invoice XML, PDFs and phone photos, and someone retypes them into the books.",
+    "lead": "This multi-tenant web app turns each one into checked data: XML is parsed exactly, PDFs and photos are read by a vision LLM held to a schema and business rules, and a person approves the result next to the original. Then you can ask questions and get answers that cite the invoices.",
+    "arch": {
+      "flows": [
+        {
+          "name": "Upload → review",
+          "steps": [
+            "A user uploads XML, a PDF or a photo (up to 10 MB). The Next.js BFF holds the session and streams the file on.",
+            "The NestJS API takes it with a bearer token and an Idempotency-Key, so a retried upload never creates a second document.",
+            "The token is verified against Keycloak, where each tenant is an Organization, and the role must carry the permission.",
+            "The file type is checked by magic bytes, duplicates are caught by SHA-256, and the row is written under PostgreSQL Row-Level Security.",
+            "An extraction job goes into BullMQ and the user sees “queued” straight away.",
+            "A worker takes the job. Processing is idempotent per document; temporary errors retry with backoff and jitter.",
+            "The FastAPI service parses XML deterministically. PDFs and photos go to the vision model instead.",
+            "The model must answer in a JSON Schema; an invalid answer is re-asked up to twice.",
+            "The worker re-checks the data with Zod and business rules, then saves it as “needs review”.",
+            "Socket.IO, through the Redis adapter, updates the browser. A person approves each field next to the original."
+          ]
+        },
+        {
+          "name": "Question → cited answer",
+          "steps": [
+            "A question arrives in Vietnamese or English, through the same signed-in session.",
+            "The model sees only the question and routes it: lookup, aggregate or out of scope. Out of scope is refused.",
+            "Lookup runs pgvector and full-text search, fused with RRF, inside the tenant’s RLS scope. Aggregates run fixed SQL; the LLM never writes SQL.",
+            "The model answers from numbered sources only and cites them as [n].",
+            "The API checks every citation against the chunks it retrieved. No valid citation, no answer.",
+            "The verified answer streams to the browser over SSE, with links that open the cited invoices."
+          ]
+        }
+      ],
+      "step": "Step",
+      "of": "of",
+      "play": "Play",
+      "pause": "Pause",
+      "prev": "Previous step",
+      "next": "Next step",
+      "live": "Socket.IO · SSE",
+      "diagram": "Architecture: browser, Next.js BFF, Keycloak, NestJS API, PostgreSQL, Redis, worker, FastAPI AI service and the LLM provider.",
+      "swipe": "Swipe to see the whole diagram"
+    },
     "stats": [
       {
         "v": "93/100",
@@ -139,17 +157,23 @@
       {
         "v": "0/24",
         "l": "injections got through",
-        "n": "Of 24 injection attempts hidden in test invoices, none changed an extracted value."
+        "n": "Of 24 injection sentences hidden in test invoices, none changed an extracted value."
+      },
+      {
+        "v": "0.87",
+        "l": "RAG hit@5",
+        "n": "Over 45 lookups (30-question golden set, 3 runs); citation precision 0.90."
       },
       {
         "v": "2,000+",
         "l": "automated tests",
-        "n": "Including cross-tenant tests against a real PostgreSQL."
+        "n": "Including cross-tenant tests against a real PostgreSQL in CI."
       }
     ],
-    "stack": "Next.js · NestJS · FastAPI · PostgreSQL + pgvector · Redis/BullMQ · Keycloak",
+    "stack": "Next.js · NestJS · Drizzle · FastAPI · PostgreSQL + pgvector · Redis/BullMQ · Keycloak · OpenTelemetry",
     "repo": "Read the code",
-    "status": "Runs locally. A public demo is not hosted yet.",
+    "docs": "Architecture docs",
+    "status": "Milestones M0–M7 done: extraction and review, cited Q&A, rate limits, realtime, observability. Runs locally; no public demo yet.",
     "note": "Figures come from development tests and benchmarks, not production use."
   },
   "skills": {
