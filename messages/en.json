@@ -7,6 +7,9 @@
     "now": "now",
     "skip": "Skip to content"
   },
+  "preloader": {
+    "loading": "Loading"
+  },
   "nav": {
     "work": "Work",
     "about": "About",

@@ -253,6 +253,10 @@ export default function LiquidInk({ area, box, src }: Props) {
 
     // ---- loop ---------------------------------------------------------------
     let raf = 0, visible = true, last = performance.now(), t0 = last;
+    // the scripted swipe should play when the hero is uncovered, not under the preloader
+    const html = document.documentElement;
+    const onReady = () => { t0 = performance.now(); intro = true; wake(); };
+    if (html.classList.contains('loading')) window.addEventListener('preloader:done', onReady, { once: true });
     const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) wake(); }, { threshold: 0 });
     io.observe(host);
 
@@ -267,7 +271,7 @@ export default function LiquidInk({ area, box, src }: Props) {
       const rect = inkMat.uniforms.uRect.value as THREE.Vector4;
 
       // a short scripted swipe across the face on load shows that the hero reacts
-      if (intro) {
+      if (intro && !html.classList.contains('loading')) {
         const k = (t - 0.9) / 1.6;
         if (k > 0 && k < 1) {
           const ang = k * Math.PI * 1.15 - 0.3;
@@ -323,6 +327,7 @@ export default function LiquidInk({ area, box, src }: Props) {
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onMove);
       document.removeEventListener('pointerout', onOut);
+      window.removeEventListener('preloader:done', onReady);
       rtA.dispose(); rtB.dispose(); trailMat.dispose(); inkMat.dispose(); quad.dispose(); textTex.dispose();
       (inkMat.uniforms.uImg.value as THREE.Texture | null)?.dispose();
       renderer.dispose();

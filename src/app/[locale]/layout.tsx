@@ -31,7 +31,8 @@ export async function generateMetadata({ params }: Omit<Props, 'children'>): Pro
 export const viewport: Viewport = { themeColor: '#f4f4ed', width: 'device-width', initialScale: 1 };
 
 // .js lets CSS run the hero intro and keep Motion's hidden starting states; without JS everything stays visible.
-const jsFlag = `document.documentElement.classList.add('js')`;
+// html.loading turns on the first-visit preloader (once per tab, not for reduced motion); a 7 s fail-safe always lifts it
+const jsFlag = `(function(){var d=document.documentElement;d.classList.add('js');try{if(!sessionStorage.getItem('pf-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('loading');setTimeout(function(){if(d.classList.contains('loading')){d.classList.remove('loading');window.dispatchEvent(new Event('preloader:done'))}},7000)}}catch(e){}})();`;
 
 export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;

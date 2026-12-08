@@ -26,7 +26,12 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     const tick = ({ timestamp }: { timestamp: number }) => l.raf(timestamp);
     frame.update(tick, true);
     setLenis(l);
+    // hold the page still while the first-visit preloader covers it
+    const html = document.documentElement;
+    const release = () => l.start();
+    if (html.classList.contains('loading')) { l.stop(); window.addEventListener('preloader:done', release, { once: true }); }
     return () => {
+      window.removeEventListener('preloader:done', release);
       cancelFrame(tick);
       l.destroy();
       setLenis(null);

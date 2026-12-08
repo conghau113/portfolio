@@ -7,6 +7,9 @@
     "now": "nay",
     "skip": "Bỏ qua, đến nội dung"
   },
+  "preloader": {
+    "loading": "Đang tải"
+  },
   "nav": {
     "work": "Dự án",
     "about": "Giới thiệu",

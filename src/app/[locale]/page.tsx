@@ -1,5 +1,6 @@
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import Nav from '@/components/Nav';
+import Preloader from '@/components/Preloader';
 import Hero from '@/components/Hero';
 import WorkIndex from '@/components/WorkIndex';
 import Featured from '@/components/Featured';
@@ -35,6 +36,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <SmoothScroll>
+      <Preloader t={{ ...m.preloader, role: m.hero.role, place: m.contact.location }} />
       <Nav t={{ ...m.nav, skip: m.common.skip }} other={locale === 'vi' ? 'en' : 'vi'} email={EMAIL} />
       <main id="main">
         <Hero t={m.hero} />
