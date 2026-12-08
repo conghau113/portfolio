@@ -7,11 +7,11 @@ import { EASE } from '@/lib/ease';
 import { useLenis } from './SmoothScroll';
 
 export type NavText = {
-  work: string; about: string; experience: string; contact: string;
+  work: string; skills: string; about: string; experience: string; contact: string;
   cta: string; menu: string; close: string; home: string; switchLabel: string; switchAria: string; skip: string;
 };
 
-const LINKS = ['work', 'about', 'experience', 'contact'] as const;
+const LINKS = ['work', 'skills', 'about', 'experience', 'contact'] as const;
 
 export default function Nav({ t, other, email }: { t: NavText; other: 'en' | 'vi'; email: string }) {
   const [open, setOpen] = useState(false);

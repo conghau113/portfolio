@@ -4,6 +4,7 @@ import Hero from '@/components/Hero';
 import WorkIndex from '@/components/WorkIndex';
 import Featured from '@/components/Featured';
 import About from '@/components/About';
+import Skills from '@/components/Skills';
 import { Contact, Experience } from '@/components/Contact';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { VISUALS } from '@/components/visuals';
@@ -39,6 +40,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <Hero t={m.hero} />
         <WorkIndex t={m.work} items={items} />
         {feat?.repo && <Featured t={m.featured} repo={feat.repo} art={VISUALS[feat.visual ?? 'generic']} />}
+        <Skills t={m.skills} />
         <About t={m.about} />
         <Experience t={m.experience} />
       </main>

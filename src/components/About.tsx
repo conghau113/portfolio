@@ -7,7 +7,6 @@ import { reveal } from '@/lib/ease';
 export type AboutText = {
   label: string; statement: string;
   points: { h: string; p: string }[];
-  stackLabel: string; tiers: { k: string; v: string }[];
 };
 
 function Word({ w, i, n, p }: { w: string; i: number; n: number; p: MotionValue<number> }) {
@@ -41,17 +40,6 @@ export default function About({ t }: { t: AboutText }) {
           ))}
         </div>
 
-        <motion.div className="tiers" {...reveal()}>
-          <h3 className="label">{t.stackLabel}</h3>
-          <dl>
-            {t.tiers.map((x) => (
-              <div key={x.k}>
-                <dt>{x.k}</dt>
-                <dd>{x.v}</dd>
-              </div>
-            ))}
-          </dl>
-        </motion.div>
       </div>
     </section>
   );

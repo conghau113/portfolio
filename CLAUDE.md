@@ -20,7 +20,7 @@ Next.js 16 App Router (`src/proxy.ts`, not middleware), React 19, TypeScript str
 - `messages/en.json`, `messages/vi.json` — ALL user-facing text. Same shape in both files.
 - `src/content/projects.json` — project metadata (dates, stack, links, visual); order = page order, newest first. Types and date formatting in `src/content/projects.ts`.
 - `src/app/[locale]/page.tsx` — server component: loads messages, merges projects, passes plain props down.
-- `src/components/` — `Nav` (wordmark, language, CTA, full-screen menu), `Hero` (+ `LiquidInk`: WebGL ink that follows the cursor over the cut-out portrait and shows a lime halftone inside), `WorkIndex` (all projects in one table; hover preview, click to expand), `Featured` (invoice platform case study), `About`, `Contact` (also `Experience`), `SmoothScroll` (Lenis + MotionConfig), `visuals.ts` (placeholder SVG art).
+- `src/components/` — `Nav` (wordmark, language, CTA, full-screen menu), `Hero` (+ `LiquidInk`: WebGL ink that follows the cursor over the cut-out portrait and shows a lime halftone inside), `WorkIndex` (all projects in one table; hover preview, click to expand), `Featured` (invoice platform case study), `Skills` (three strengths with where they were used, then the stack by area: filled chips = used in client projects, outlined = personal/working knowledge), `About` (how I work), `Contact` (also `Experience`), `SmoothScroll` (Lenis + MotionConfig), `visuals.ts` (placeholder SVG art).
 - `src/lib/ease.ts` — `EASE`, `reveal()`; `src/lib/text.ts` — `years()`.
 - Design: paper `#f4f4ed`, moss `#282c20`, lime `#d2ff00` (after landonorris.com); sections slide over each other as rounded sheets. Labels are Mona Sans caps, not monospace. Keep copy short: the site is a summary, the CV has the detail.
 - `scripts/check-content.mjs` — content validator (also a Claude Code hook).
@@ -28,7 +28,7 @@ Next.js 16 App Router (`src/proxy.ts`, not middleware), React 19, TypeScript str
 ## Content model
 
 - A project = one entry in `src/content/projects.json` + `projects.<id>` in BOTH message files (`title`, `field`, `role`, `lede`, `bullets`).
-- The work index is generated from that list (order = page order). The project with `featured: true` and a `repo` also gets the case-study section (`featured` in messages). Experience rows live in `experience.items`.
+- The work index is generated from that list (order = page order). The project with `featured: true` and a `repo` also gets the case-study section (`featured` in messages). Experience rows live in `experience.items`. Skills live in `skills` (messages): only mark a tool as `main` if a client project in the CV used it.
 - To add or refresh a project, use the skills: `/add-project <folder or description>` and `/sync-project <id> [folder]`. Local source folders are recorded in `.claude/sources.local.json` (gitignored; see `.claude/sources.example.json`).
 
 ## Non-negotiables
