@@ -19,12 +19,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Omit<Props, 'children'>): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'meta' });
+  // 1200x627 share card (LinkedIn 1.91:1), one per locale; built from scripts/og/og.html
+  const ogImage = { url: `/og-${locale}.jpg`, width: 1200, height: 627, alt: t('title') };
   return {
     metadataBase: new URL(siteUrl),
     title: t('title'),
     description: t('description'),
     alternates: { canonical: `/${locale}`, languages: { en: '/en', vi: '/vi', 'x-default': '/en' } },
-    openGraph: { title: t('title'), description: t('description'), url: `/${locale}`, type: 'profile', images: ['/portrait.jpg'], locale: locale === 'vi' ? 'vi_VN' : 'en_US' },
+    openGraph: { title: t('title'), description: t('description'), url: `/${locale}`, type: 'profile', images: [ogImage], locale: locale === 'vi' ? 'vi_VN' : 'en_US' },
+    twitter: { card: 'summary_large_image', title: t('title'), description: t('description'), images: [ogImage] },
   };
 }
 
