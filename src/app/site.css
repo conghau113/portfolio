@@ -30,6 +30,9 @@
 .pl-label { padding-bottom: 1.2vw; font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--color-sage); }
 .pl-label::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: var(--color-lime); animation: pulse 1s ease-in-out infinite alternate; }
 @keyframes pulse { to { opacity: .25; } }
+.pl-name::after, .pl-meta::after, .pl-label::after { content: attr(data-text); }
+.pl-meta::after { white-space: pre; }
+.pl-count > span::before { content: attr(data-v); }
 .pl-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(244, 244, 237, .12); }
 .pl-bar > span { position: absolute; inset: 0; background: var(--color-lime); transform: scaleX(0); transform-origin: left; }
 .preloader[data-state="out"] .pl-count > span { transform: translateY(-105%); }
@@ -300,6 +303,8 @@ html:not(.js) .row-b { height: auto !important; opacity: 1 !important; }
   transition: background-size .6s var(--ease);
 }
 .mail-link:hover { background-size: 0 3px; background-position: 100% 100%; }
+.cv-dl { display: flex; align-items: center; gap: 14px; margin-top: 26px; font-size: 15px; font-weight: 550; }
+.cv-dl .pill { height: 52px; padding: 0 24px; font-size: 17px; }
 .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 112px; padding-top: 28px; border-top: 1.5px solid var(--color-moss); }
 .contact-grid p { font-size: 19px; font-weight: 500; }
 .clock { font-weight: 750; font-variant-numeric: tabular-nums; margin-right: 6px; }

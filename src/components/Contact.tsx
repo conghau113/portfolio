@@ -3,11 +3,12 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { EASE, reveal } from '@/lib/ease';
+import { CV_URL } from '@/lib/site';
 import { useLenis } from './SmoothScroll';
 
 export type ExperienceText = { label: string; items: { when: string; what: string; role: string; note: string }[] };
 export type ContactText = {
-  title: string; lead: string; copy: string; copied: string; copyFailed: string;
+  title: string; lead: string; cv: string; cvMeta: string; copy: string; copied: string; copyFailed: string;
   time: string; location: string; elsewhere: string; top: string; rights: string; built: string;
 };
 
@@ -82,6 +83,16 @@ export function Contact({ t, email, locale }: { t: ContactText; email: string; l
           </button>
           <span className="sr-only" role="status">{state === 'idle' ? '' : label}</span>
         </motion.div>
+
+        <motion.p className="cv-dl" {...reveal(0.2)}>
+          <a className="pill pill-moss" href={CV_URL} download>
+            {t.cv}
+            <svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M7 1.5v9M3 7l4 4 4-4M2 12.5h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
+          <span>{t.cvMeta}</span>
+        </motion.p>
 
         <div className="contact-grid">
           <div>

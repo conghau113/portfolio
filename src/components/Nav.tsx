@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { Link } from '@/i18n/navigation';
 import { EASE } from '@/lib/ease';
+import { CV_URL } from '@/lib/site';
 import { useLenis } from './SmoothScroll';
 
 export type NavText = {
   work: string; skills: string; about: string; experience: string; contact: string;
-  cta: string; menu: string; close: string; home: string; switchLabel: string; switchAria: string; skip: string;
+  cta: string; cv: string; cvAria: string; menu: string; close: string; home: string; switchLabel: string; switchAria: string; skip: string;
 };
 
 const LINKS = ['work', 'skills', 'about', 'experience', 'contact'] as const;
@@ -80,6 +81,9 @@ export default function Nav({ t, other, email }: { t: NavText; other: 'en' | 'vi
           <Link className="pill pill-paper" href="/" locale={other} hrefLang={other} aria-label={t.switchAria}>
             {t.switchLabel}
           </Link>
+          <a className="pill pill-paper" href={CV_URL} download aria-label={t.cvAria}>
+            {t.cv}<DownIcon />
+          </a>
           <a className="pill pill-lime hide-sm" href={`mailto:${email}`} data-hide={onContact ? '' : undefined}>{t.cta}</a>
           <button
             ref={btn}
@@ -137,5 +141,13 @@ export default function Nav({ t, other, email }: { t: NavText; other: 'en' | 'vi
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+function DownIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M7 1.5v9M3 7l4 4 4-4M2 12.5h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }

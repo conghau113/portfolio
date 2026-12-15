@@ -4,6 +4,9 @@
  * redirects there). Previews use their own deployment URL; NEXT_PUBLIC_SITE_URL
  * overrides everything, e.g. for a custom domain later.
  */
+// Fullstack CV, served from public/cv
+export const CV_URL = '/cv/Nguyen-Cong-Hau-CV-Fullstack.pdf';
+
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_ENV === 'production'

@@ -16,6 +16,8 @@
     "experience": "Kinh nghiệm",
     "contact": "Liên hệ",
     "cta": "Liên hệ",
+    "cv": "CV",
+    "cvAria": "Tải CV (PDF)",
     "menu": "Menu",
     "close": "Đóng",
     "home": "Nguyễn Công Hậu, về đầu trang",
@@ -56,11 +58,11 @@
       "title": "Invoice Intelligence Platform",
       "field": "AI · SaaS",
       "role": "Dự án cá nhân",
-      "lede": "SaaS multi-tenant biến hóa đơn (XML, PDF, ảnh chụp điện thoại) thành dữ liệu đã kiểm tra, rồi trả lời câu hỏi kèm hóa đơn gốc. Tôi tự làm từ đầu đến cuối.",
+      "lede": "SaaS multi-tenant biến hóa đơn (XML, PDF, ảnh chụp điện thoại) thành dữ liệu đã kiểm tra, rồi trả lời câu hỏi kèm hóa đơn gốc. Tôi làm một mình cùng Claude Code, từ đầu đến cuối.",
       "bullets": [
         "Tách dữ liệu của từng công ty bằng PostgreSQL Row-Level Security, có test chéo tenant chạy trong CI.",
         "Dùng một schema Zod cho form React, API NestJS và output của LLM, nên cả ba kiểm tra dữ liệu như nhau.",
-        "Phát hiện lỗi mất job trên Redis khi diễn tập sự cố và sửa tận gốc."
+        "Diễn tập sự cố cho thấy Redis mất 18/18 job đang chờ khi bị kill (chỉ lưu bằng snapshot); bật AOF thì còn 0/18."
       ]
     },
     "datax": {
@@ -168,16 +170,16 @@
         "n": "Trên 45 lượt tra cứu (bộ 30 câu hỏi chuẩn, chạy 3 lần); citation precision 0.90."
       },
       {
-        "v": "2,000+",
-        "l": "test tự động",
-        "n": "Gồm cả test chéo tenant trên PostgreSQL thật trong CI."
+        "v": "3,000+",
+        "l": "test case",
+        "n": "Chạy trong CI, gồm cả test chéo tenant trên PostgreSQL thật."
       }
     ],
     "stack": "Next.js · NestJS · Drizzle · FastAPI · PostgreSQL + pgvector · Redis/BullMQ · Keycloak · OpenTelemetry",
     "repo": "Xem mã nguồn",
     "docs": "Tài liệu kiến trúc",
     "status": "Đã xong M0–M7: trích xuất và duyệt, hỏi đáp có trích dẫn, rate limit, realtime, observability. Đang chạy local, chưa có demo công khai.",
-    "note": "Số liệu từ bộ test và benchmark trong môi trường phát triển, không phải số liệu vận hành thực tế."
+    "note": "Số liệu từ bộ test và benchmark trong môi trường phát triển, không phải số liệu vận hành thực tế. Đọc dữ liệu với 20 người dùng đồng thời: p95 19–21 ms (stack local). Trích xuất: $0.0045 mỗi tài liệu theo giá niêm yết, thực trả $0 nhờ free tier."
   },
   "skills": {
     "label": "Kỹ năng",
@@ -290,8 +292,7 @@
           "Retries with backoff",
           "Rate limiting",
           "Circuit breaker",
-          "ADRs",
-          "Micro-frontend"
+          "ADRs"
         ]
       },
       {
@@ -305,7 +306,7 @@
         ],
         "more": [
           "Gitleaks",
-          "CodeQL",
+          "Dependency & licence audits",
           "Prompt-injection testing"
         ]
       },
@@ -343,7 +344,6 @@
         "main": [
           "Unit · integration · E2E",
           "Vitest",
-          "Jest",
           "React Testing Library",
           "Playwright"
         ],
@@ -387,8 +387,8 @@
         "p": "Ở ba dự án làm Frontend Lead, tôi lên kế hoạch, review code và đưa tính năng qua UAT. Ở EVN, tôi trực tiếp đào tạo người dùng cuối."
       },
       {
-        "h": "Dùng AI, code vẫn là của tôi",
-        "p": "Tôi dùng Claude Code và Cursor hằng ngày, có quy tắc dự án và test đi kèm. Ở dự án hóa đơn, task chỉ tính là xong khi tôi trả lời được câu hỏi review mà không cần agent."
+        "h": "AI viết code, tôi chịu trách nhiệm",
+        "p": "Tôi dùng Claude Code và Cursor hằng ngày. Ở dự án hóa đơn, AI agent viết phần lớn code; tôi viết spec, review từng thay đổi cùng bằng chứng test, và task chỉ tính là xong khi tôi tự giải thích được mà không cần agent."
       }
     ]
   },
@@ -416,8 +416,10 @@
     ]
   },
   "contact": {
-    "title": "Đang tìm fullstack developer?",
+    "title": "Đang tìm frontend hoặc fullstack developer?",
     "lead": "Tôi đang tìm vị trí fullstack hoặc frontend. Liên hệ qua email là tiện nhất.",
+    "cv": "Tải CV",
+    "cvMeta": "PDF · 2 trang",
     "copy": "Copy",
     "copied": "Đã copy",
     "copyFailed": "Không copy được",

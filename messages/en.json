@@ -16,6 +16,8 @@
     "experience": "Experience",
     "contact": "Contact",
     "cta": "Let’s talk",
+    "cv": "CV",
+    "cvAria": "Download my CV (PDF)",
     "menu": "Menu",
     "close": "Close",
     "home": "Nguyễn Công Hậu, back to top",
@@ -56,11 +58,11 @@
       "title": "Invoice Intelligence Platform",
       "field": "AI · SaaS",
       "role": "Personal project",
-      "lede": "A multi-tenant SaaS that turns invoices (XML, PDFs, phone photos) into checked data and answers questions about them, citing the source invoice. Built solo, end to end.",
+      "lede": "A multi-tenant SaaS that turns invoices (XML, PDFs, phone photos) into checked data and answers questions about them, citing the source invoice. Built solo with Claude Code, end to end.",
       "bullets": [
         "Kept each company’s data apart with PostgreSQL Row-Level Security, proven by cross-tenant tests in CI.",
         "Used one Zod schema for the React form, the NestJS API and the LLM output, so all three validate the same way.",
-        "Found a Redis job-loss bug during crash drills and fixed its root cause."
+        "Crash drills showed Redis losing 18 of 18 queued jobs after a kill (snapshot-only persistence); enabling AOF brought it to 0 of 18."
       ]
     },
     "datax": {
@@ -168,16 +170,16 @@
         "n": "Over 45 lookups (30-question golden set, 3 runs); citation precision 0.90."
       },
       {
-        "v": "2,000+",
-        "l": "automated tests",
-        "n": "Including cross-tenant tests against a real PostgreSQL in CI."
+        "v": "3,000+",
+        "l": "test cases",
+        "n": "Run in CI, including cross-tenant tests against a real PostgreSQL."
       }
     ],
     "stack": "Next.js · NestJS · Drizzle · FastAPI · PostgreSQL + pgvector · Redis/BullMQ · Keycloak · OpenTelemetry",
     "repo": "Read the code",
     "docs": "Architecture docs",
     "status": "Milestones M0–M7 done: extraction and review, cited Q&A, rate limits, realtime, observability. Runs locally; no public demo yet.",
-    "note": "Figures come from development tests and benchmarks, not production use."
+    "note": "Figures come from development tests and benchmarks, not production use. Reads at 20 concurrent users: p95 19–21 ms (local stack). Extraction: $0.0045 per document at list price, $0 actually paid on the free tier."
   },
   "skills": {
     "label": "Skills",
@@ -290,8 +292,7 @@
           "Retries with backoff",
           "Rate limiting",
           "Circuit breaker",
-          "ADRs",
-          "Micro-frontend"
+          "ADRs"
         ]
       },
       {
@@ -305,7 +306,7 @@
         ],
         "more": [
           "Gitleaks",
-          "CodeQL",
+          "Dependency & licence audits",
           "Prompt-injection testing"
         ]
       },
@@ -343,7 +344,6 @@
         "main": [
           "Unit · integration · E2E",
           "Vitest",
-          "Jest",
           "React Testing Library",
           "Playwright"
         ],
@@ -387,8 +387,8 @@
         "p": "As Frontend Lead on three projects I planned the work, reviewed code and took features through UAT. At EVN I trained the end users myself."
       },
       {
-        "h": "AI, still my code",
-        "p": "I use Claude Code and Cursor daily, with project rules and tests. On my invoice platform a task only counts as done once I can answer its review questions without the agent."
+        "h": "AI writes, I answer for it",
+        "p": "I use Claude Code and Cursor daily. On my invoice platform an AI agent wrote most of the code; I wrote the specs, reviewed every change with its test evidence, and a task only counted as done once I could explain it without the agent."
       }
     ]
   },
@@ -416,8 +416,10 @@
     ]
   },
   "contact": {
-    "title": "Hiring a fullstack developer?",
+    "title": "Hiring a frontend or fullstack developer?",
     "lead": "I’m open to fullstack and frontend roles. Email works best.",
+    "cv": "Download CV",
+    "cvMeta": "PDF · 2 pages",
     "copy": "Copy",
     "copied": "Copied",
     "copyFailed": "Copy blocked",

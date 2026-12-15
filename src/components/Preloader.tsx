@@ -61,7 +61,7 @@ export default function Preloader({ t }: { t: { loading: string; role: string; p
       const ceiling = ready ? 100 : 12 + real * 76;
       shown += (Math.min(pace * 100, ceiling) - shown) * 0.2;
       const v = Math.min(100, Math.round(shown));
-      if (num.current) num.current.textContent = String(v).padStart(3, '0');
+      if (num.current) num.current.dataset.v = String(v).padStart(3, '0');
       if (bar.current) bar.current.style.transform = `scaleX(${shown / 100})`;
       if (drop.current) drop.current.style.transform = `scale(${0.35 + (shown / 100) * 0.75})`;
       if (ready && v >= 100 && el >= MIN_MS) { t0hold = window.setTimeout(finish, HOLD_MS); return; }
@@ -89,15 +89,17 @@ export default function Preloader({ t }: { t: { loading: string; role: string; p
 
   if (state === 'gone') return null;
   return (
+    // All visible text is CSS generated content (attr()), not DOM text: link-preview bots,
+    // fetch-to-markdown tools and screen readers would otherwise read "000Loading" at the top.
     <div className="preloader" data-state={state} aria-hidden="true">
       <div className="pl-top">
-        <span className="pl-name">Nguyễn Công Hậu</span>
-        <span className="pl-meta">{t.role}<br />{t.place}</span>
+        <span className="pl-name" data-text="Nguyễn Công Hậu" />
+        <span className="pl-meta" data-text={`${t.role}\n${t.place}`} />
       </div>
       <span className="pl-drop-wrap"><span ref={drop} className="pl-drop" /></span>
       <div className="pl-bottom">
-        <span className="pl-count"><span ref={num}>000</span></span>
-        <span className="pl-label">{t.loading}</span>
+        <span className="pl-count"><span ref={num} data-v="000" /></span>
+        <span className="pl-label" data-text={t.loading} />
       </div>
       <span className="pl-bar"><span ref={bar} /></span>
     </div>
