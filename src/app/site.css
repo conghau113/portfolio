@@ -308,6 +308,7 @@ html:not(.js) .row-b { height: auto !important; opacity: 1 !important; }
 .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 112px; padding-top: 28px; border-top: 1.5px solid var(--color-moss); }
 .contact-grid p { font-size: 19px; font-weight: 500; }
 .clock { font-weight: 750; font-variant-numeric: tabular-nums; margin-right: 6px; }
+.clock-s { opacity: .55; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .links a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .5s var(--ease); }
 .links a:hover { background-size: 100% 2px; }

@@ -34,19 +34,24 @@ export function Experience({ t }: { t: ExperienceText }) {
   );
 }
 
-function Clock({ locale }: { locale: string }) {
-  const [time, setTime] = useState('');
+function Clock() {
+  const [t, setT] = useState<{ hm: string; s: string } | null>(null);
   useEffect(() => {
-    const f = new Intl.DateTimeFormat(locale === 'vi' ? 'vi-VN' : 'en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' });
-    const tick = () => setTime(f.format(new Date()));
+    const f = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Ho_Chi_Minh' });
+    const tick = () => {
+      const p = Object.fromEntries(f.formatToParts(new Date()).map((x) => [x.type, x.value]));
+      setT({ hm: `${p.hour}:${p.minute}`, s: p.second });
+    };
     tick();
-    const id = setInterval(tick, 15000);
-    return () => clearInterval(id);
-  }, [locale]);
-  return time ? <time className="clock">{time}</time> : null;
+    // start on the next whole second so the seconds change in step with the system clock
+    let id = 0;
+    const lead = window.setTimeout(() => { tick(); id = window.setInterval(tick, 1000); }, 1000 - (Date.now() % 1000));
+    return () => { clearTimeout(lead); clearInterval(id); };
+  }, []);
+  return t ? <time className="clock">{t.hm}<span className="clock-s">:{t.s}</span></time> : null;
 }
 
-export function Contact({ t, email, locale }: { t: ContactText; email: string; locale: string }) {
+export function Contact({ t, email }: { t: ContactText; email: string; locale?: string }) {
   const [state, setState] = useState<'idle' | 'ok' | 'fail'>('idle');
   const lenis = useLenis();
   const copy = async () => {
@@ -97,7 +102,7 @@ export function Contact({ t, email, locale }: { t: ContactText; email: string; l
         <div className="contact-grid">
           <div>
             <h3>{t.time}</h3>
-            <p><Clock locale={locale} /> <span>{t.location}</span></p>
+            <p><Clock /> <span>{t.location}</span></p>
           </div>
           <div>
             <h3>{t.elsewhere}</h3>
